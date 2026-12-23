@@ -14,37 +14,6 @@ volatile sim_t2con_t T2CONbits; volatile uint32_t TMR2, PR2;
 volatile sim_occon_t OC16CONbits; volatile uint32_t OC16R, OC16RS;
 volatile sim_ifs6_t IFS6bits; volatile sim_iec6_t IEC6bits; volatile uint32_t IEC6CLR, IEC6SET;
 volatile sim_ipc54_t IPC54bits;
-/* libc */
-void *memcpy(void *d, const void *s, size_t n){unsigned char *a=d;const unsigned char *b=s;while(n--)*a++=*b++;return d;}
-void *memmove(void *d, const void *s, size_t n){unsigned char *a=d;const unsigned char *b=s;if(a<b){while(n--)*a++=*b++;}else{a+=n;b+=n;while(n--)*--a=*--b;}return d;}
-void *memset(void *d, int c, size_t n){unsigned char *a=d;while(n--)*a++=(unsigned char)c;return d;}
-size_t strlen(const char *s){size_t n=0;while(s[n])n++;return n;}
-int strcmp(const char *a,const char *b){while(*a&&*a==*b){a++;b++;}return (unsigned char)*a-(unsigned char)*b;}
-static int fmt(char *o, size_t cap, const char *f, va_list ap){
-  size_t n=0;
-  #define PUT(c) do{ if(n+1<cap) o[n]=(char)(c); n++; }while(0)
-  for(;*f;f++){
-    if(*f!='%'){PUT(*f);continue;}
-    f++; int zero=0,left=0,w=0; if(*f=='-'){left=1;f++;} if(*f=='0'){zero=1;f++;}
-    while(*f>='0'&&*f<='9'){w=w*10+(*f-'0');f++;}
-    while(*f=='l'||*f=='h'||*f=='z')f++;
-    char tmp[34];int t=0;const char *s=0;
-    if(*f=='d'||*f=='i'){long v=va_arg(ap,int);int neg=v<0;unsigned long u=neg?-v:v;do{tmp[t++]='0'+u%10;u/=10;}while(u);if(neg)tmp[t++]='-';}
-    else if(*f=='u'){unsigned long u=va_arg(ap,unsigned);do{tmp[t++]='0'+u%10;u/=10;}while(u);}
-    else if(*f=='x'||*f=='X'){unsigned long u=va_arg(ap,unsigned);do{int d=u&15;tmp[t++]=d<10?'0'+d:(*f=='x'?'a':'A')+d-10;u>>=4;}while(u);}
-    else if(*f=='c'){tmp[t++]=(char)va_arg(ap,int);}
-    else if(*f=='s'){s=va_arg(ap,const char*);if(!s)s="(null)";}
-    else if(*f=='%'){PUT('%');continue;} else {PUT('%');PUT(*f);continue;}
-    int len=s?(int)strlen(s):t; int pad=w>len?w-len:0;
-    if(!left&&!zero)while(pad--)PUT(' ');
-    if(s){while(*s)PUT(*s++);}
-    else{ if(!left&&zero&&t&&tmp[t-1]=='-'){PUT('-');t--;} if(!left&&zero)while(pad--)PUT('0'); while(t)PUT(tmp[--t]); }
-    if(left)while(pad--)PUT(' ');
-  }
-  if(cap)o[n<cap?n:cap-1]=0; return (int)n;
-}
-int snprintf(char *b,size_t c,const char *f,...){va_list ap;va_start(ap,f);int r=fmt(b,c,f,ap);va_end(ap);return r;}
-int sprintf(char *b,const char *f,...){va_list ap;va_start(ap,f);int r=fmt(b,1<<20,f,ap);va_end(ap);return r;}
 /* vstupy */
 #define IN(name,id) bool name(void){return hw_in(id)!=0;}
 IN(getButtonS1,1) IN(getButtonS2,2) IN(getButtonS3,3) IN(getButtonS4,4) IN(getButtonS5,5) IN(getButtonS6,6) IN(getButtonS7,7) IN(getButtonS8,8)

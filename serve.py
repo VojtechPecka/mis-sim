@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lokální server simulátoru (Mac/Linux/Windows s Pythonem). Spuštění: python3 serve.py
 Servíruje index.html a wasm/ a překládá C projekty (potřebuje clang s wasm-ld)."""
-import base64, json, os, re, shutil, subprocess, sys, tempfile
+import glob, base64, json, os, re, shutil, subprocess, sys, tempfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = int(os.environ.get("PORT", "8000"))
@@ -49,8 +49,8 @@ def compile_project(req):
         out = os.path.join(tmp, "out.wasm")
         cmd = [c, "--target=wasm32", "-O2", "-ffreestanding", "-fno-builtin", "-nostdlib", "-w",
                "-I" + os.path.join(ROOT, "rt", "include")] + ["-I" + d for d in sorted(incs)] + \
-              ["-Wl,--no-entry", "-Wl,--export-all", "-Wl,--allow-undefined", "-Wl,-z,stack-size=32768", "-Wl,--initial-memory=131072",
-               "-o", out, os.path.join(ROOT, "rt", "sim_platform.c")] + srcs
+              ["-Wl,--no-entry", "-Wl,--export-all", "-Wl,--allow-undefined", "-Wl,-z,stack-size=65536", "-Wl,--initial-memory=1048576",
+               "-o", out] + sorted(glob.glob(os.path.join(ROOT, "rt", "*.c"))) + srcs
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
         log = (r.stdout + r.stderr).replace(tmp + os.sep, "").replace(tmp, "")
         if r.returncode != 0 or not os.path.exists(out):

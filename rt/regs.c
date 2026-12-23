@@ -1,0 +1,26 @@
+#include <xc.h>
+volatile sim_portA_t PORTAbits; volatile sim_latA_t LATAbits; volatile sim_trisA_t TRISAbits; volatile sim_anselA_t ANSELAbits;
+volatile uint32_t LATACLR, LATASET, LATAINV, TRISACLR, TRISASET, TRISAINV, ANSELACLR, ANSELASET, CNPUA, CNPDA, ODCA;
+volatile sim_portB_t PORTBbits; volatile sim_latB_t LATBbits; volatile sim_trisB_t TRISBbits; volatile sim_anselB_t ANSELBbits;
+volatile uint32_t LATBCLR, LATBSET, LATBINV, TRISBCLR, TRISBSET, TRISBINV, ANSELBCLR, ANSELBSET, CNPUB, CNPDB, ODCB;
+volatile sim_portC_t PORTCbits; volatile sim_latC_t LATCbits; volatile sim_trisC_t TRISCbits; volatile sim_anselC_t ANSELCbits;
+volatile uint32_t LATCCLR, LATCSET, LATCINV, TRISCCLR, TRISCSET, TRISCINV, ANSELCCLR, ANSELCSET, CNPUC, CNPDC, ODCC;
+volatile sim_portD_t PORTDbits; volatile sim_latD_t LATDbits; volatile sim_trisD_t TRISDbits; volatile sim_anselD_t ANSELDbits;
+volatile uint32_t LATDCLR, LATDSET, LATDINV, TRISDCLR, TRISDSET, TRISDINV, ANSELDCLR, ANSELDSET, CNPUD, CNPDD, ODCD;
+volatile sim_portE_t PORTEbits; volatile sim_latE_t LATEbits; volatile sim_trisE_t TRISEbits; volatile sim_anselE_t ANSELEbits;
+volatile uint32_t LATECLR, LATESET, LATEINV, TRISECLR, TRISESET, TRISEINV, ANSELECLR, ANSELESET, CNPUE, CNPDE, ODCE;
+volatile sim_portF_t PORTFbits; volatile sim_latF_t LATFbits; volatile sim_trisF_t TRISFbits; volatile sim_anselF_t ANSELFbits;
+volatile uint32_t LATFCLR, LATFSET, LATFINV, TRISFCLR, TRISFSET, TRISFINV, ANSELFCLR, ANSELFSET, CNPUF, CNPDF, ODCF;
+volatile sim_portG_t PORTGbits; volatile sim_latG_t LATGbits; volatile sim_trisG_t TRISGbits; volatile sim_anselG_t ANSELGbits;
+volatile uint32_t LATGCLR, LATGSET, LATGINV, TRISGCLR, TRISGSET, TRISGINV, ANSELGCLR, ANSELGSET, CNPUG, CNPDG, ODCG;
+volatile sim_t1con_t T1CONbits; volatile uint32_t TMR1, PR1;
+volatile sim_iccon_t IC1CONbits; volatile uint32_t IC1BUF;
+volatile sim_iccon_t IC2CONbits; volatile uint32_t IC2BUF;
+volatile sim_iccon_t IC3CONbits; volatile uint32_t IC3BUF;
+volatile sim_iccon_t IC4CONbits; volatile uint32_t IC4BUF;
+volatile sim_iccon_t IC5CONbits; volatile uint32_t IC5BUF;
+volatile sim_iccon_t IC6CONbits; volatile uint32_t IC6BUF;
+volatile sim_iccon_t IC7CONbits; volatile uint32_t IC7BUF;
+volatile sim_iccon_t IC8CONbits; volatile uint32_t IC8BUF;
+volatile sim_iccon_t IC9CONbits; volatile uint32_t IC9BUF;
+uint32_t sim_cp0_count;

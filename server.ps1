@@ -56,7 +56,8 @@ function Compile-Project($body) {
     $out = Join-Path $tmp 'out.wasm'
     $cargs = @('--target=wasm32', '-O2', '-ffreestanding', '-fno-builtin', '-nostdlib', '-w', ('-I' + (Join-Path $root 'rt\include')))
     foreach ($d in $incs.Keys) { $cargs += ('-I' + $d) }
-    $cargs += @('-Wl,--no-entry', '-Wl,--export-all', '-Wl,--allow-undefined', '-Wl,-z,stack-size=32768', '-Wl,--initial-memory=131072', '-o', $out, (Join-Path $root 'rt\sim_platform.c'))
+    $cargs += @('-Wl,--no-entry', '-Wl,--export-all', '-Wl,--allow-undefined', '-Wl,-z,stack-size=65536', '-Wl,--initial-memory=1048576', '-o', $out)
+    foreach ($rc in (Get-ChildItem -Path (Join-Path $root 'rt') -Filter '*.c' | Sort-Object Name)) { $cargs += $rc.FullName }
     $cargs += $srcs
     $r = Run-Native $clang $cargs
     $log = $r.out.Replace($tmp + '\', '').Replace($tmp, '')

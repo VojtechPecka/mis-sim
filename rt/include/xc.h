@@ -29,6 +29,18 @@ extern volatile sim_ipc54_t IPC54bits;
 #define IPL5SOFT 5
 #define IPL6SOFT 6
 #define IPL7SOFT 7
+#include <xc_regs.h>
+/* makra a pomůcky z XC32 */
+#define __XC32 1
+#define __PIC32MK 1
+#define Nop() ((void)0)
+#define _nop() ((void)0)
+#define __delay_ms(x) ((void)0)
+extern uint32_t sim_cp0_count;
+#define _CP0_GET_COUNT() (sim_cp0_count += 1200u)
+#define _CP0_SET_COUNT(x) (sim_cp0_count = (uint32_t)(x))
+#define __builtin_get_isr_state() 0u
+#define __builtin_set_isr_state(x) ((void)(x))
 #define __builtin_enable_interrupts() ((void)0)
 #define __builtin_disable_interrupts() ((void)0)
 #endif

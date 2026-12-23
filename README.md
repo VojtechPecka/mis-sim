@@ -30,6 +30,16 @@ Stránka, která se tváří jako deska s PIC32MK. Spustí tvůj C projekt z MPL
 - **Záložky vpravo**: Servo, RTM terminál, Program, Konzole.
 - **Když něco nejde**, koukni do záložky **Konzole**. Červená tečka znamená, že tam je chyba.
 
+## Co C kód v simulátoru umí
+- **Funkce desky** z `platformMIS32mk.h` (tlačítka, LED V1 až V24, potenciometr, kodér, PWM a servo, RTM terminál, messenger). Vyjmenované všechny, které hlavička obsahuje.
+- **Standardní knihovna:** `stdio.h` (`printf` se vypisuje do záložky Konzole, `sprintf`, `snprintf`, `sscanf`), `stdlib.h` (`malloc`, `qsort`, `rand`, `atoi`, `strtol`, `itoa`…), `string.h`, `ctype.h`, `math.h` (`sin`, `cos`, `sqrt`, `pow`, `exp`, `log`, `atan2`… i verze `f` pro float), `time.h` (`clock`, `time`), `errno.h`, `assert.h`, `stdint.h`, `stdbool.h`, `limits.h`, `float.h`.
+- **Registry:** časovač 2 a OC16 (PWM přerušení) fungují. Porty A až G (`TRISx`, `LATx`, `PORTx`, `ANSELx`), časovač 1 a IC1 až IC9 se jen přeloží, nic neovládají.
+- **Nepodporované:** hlavičky ke knihovnám pro skutečný čip (`plib.h`, `peripheral/…`), ostatní periferie (ADC, UART, SPI…) přímo přes registry a C++.
+
+## Pozor
+- **Nekonečné smyčky** (`while(1)` mimo `main`) simulátor nepřeruší a stránka se zasekne. Funkce `runApplication()` se volá každou 1 ms sama, smyčku v ní nepotřebuješ. `main()` se v simulátoru nepouští.
+- Projekt musí mít funkce `configApplication()` a `runApplication()` jako u projektů z předmětu.
+
 ## Nejčastější problémy
 | Hláška | Co s tím |
 |---|---|
