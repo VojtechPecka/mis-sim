@@ -48,21 +48,6 @@ Stránka, která se tváří jako deska s PIC32MK. Spustí tvůj C projekt z MPL
 | Projekt volá funkci X(), kterou simulátor nemá | Simulátor tuhle funkci zatím neumí. Napiš její název. |
 | Nic se nezměnilo po aktualizaci | Stiskni **Ctrl+F5**. |
 
-## Git, nejkratší verze
-**Stáhnout nejnovější verzi**
-```
-git pull
-```
-
-**Nahrát svoje změny** (ve složce repozitáře)
-```
-git add -A
-git commit -m "popis co jsem změnil"
-git push
-```
-
-Bez gitu to jde taky: na GitHubu **Add file → Upload files**, přetáhni soubory a dole klikni na **Commit changes**.
-
 ## Poznámky
 - Složka `yowasp/` je překladač clang pro WebAssembly (projekt YoWASP, licence ISC). Stránka ho bere z internetu a když se to nepovede, z této složky.
 - Složka `wasm/` jsou hotové přeložené ukázky.
