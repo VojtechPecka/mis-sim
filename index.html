@@ -8,93 +8,103 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--pn);border-bottom:1px solid var(--ln);padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-h1{font-size:1.1rem;margin:0;white-space:nowrap}
+header{position:sticky;top:0;z-index:5;background:var(--pn);border-bottom:1px solid var(--ln);padding:7px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:1.02rem;margin:0;white-space:nowrap}
 .sub{color:var(--mu);font-size:.8rem}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
-.wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;padding:16px;max-width:1800px;margin:auto;align-items:start}
-.col{display:grid;gap:16px;min-width:0}
-.full{grid-column:1/-1}
-@media(max-width:1100px){.wrap{grid-template-columns:1fr}}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;min-width:0}
-.card>h2,.hd{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin:0 0 10px;font-weight:600}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;padding:12px;max-width:1900px;margin:auto}
+.app>.boardcard{grid-row:1/3}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px;min-width:0;display:flex;flex-direction:column;min-height:0}
+.card>h2{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin:0 0 6px;font-weight:600}
 svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
 .hint{color:var(--mu);font-size:.82rem;margin:8px 2px 0}
-.b{background:var(--pn2);color:var(--tx);border:1px solid #38444f;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.b{background:var(--pn2);color:var(--tx);border:1px solid #38444f;border-radius:8px;padding:5px 11px;font:inherit;cursor:pointer}
 .b:hover{background:#2c3743}.b:disabled{opacity:.45;cursor:default}
 .b.pri,#run{background:var(--ac2);border-color:var(--ac);color:#04130d;font-weight:700}
 #run.stop{background:#b9483f;border-color:#e0675d;color:#fff}
 .b.blue{background:#1c4f9f;border-color:#3d74cf;color:#fff}
-.b.sm{padding:3px 9px;font-size:.8rem}
-select,input[type=number]{background:#0d1115;color:var(--tx);border:1px solid var(--ln);border-radius:7px;padding:5px 8px;font:inherit}
+.b.sm{padding:2px 8px;font-size:.78rem}
+select,input[type=number]{background:#0d1115;color:var(--tx);border:1px solid var(--ln);border-radius:7px;padding:4px 7px;font:inherit}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.lbl{color:var(--mu);font-size:.82rem;min-width:62px}
-.ctrl{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tab{background:transparent;color:var(--mu);border:1px solid var(--ln);border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+.lbl{color:var(--mu);font-size:.82rem;min-width:56px}
+.ctrl{display:grid;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--ln)}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tab{background:transparent;color:var(--mu);border:1px solid var(--ln);border-radius:8px;padding:5px 13px;font:inherit;cursor:pointer;position:relative}
 .tab.on{background:var(--pn2);color:var(--tx);border-color:var(--ac)}
-textarea{width:100%;height:340px;background:#0d1115;color:#d6e2ee;border:1px solid var(--ln);border-radius:8px;padding:10px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:vertical;tab-size:2}
+.tab i{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--err)}
+.pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.pane[hidden]{display:none}
+textarea{width:100%;flex:1;min-height:170px;background:#0d1115;color:#d6e2ee;border:1px solid var(--ln);border-radius:8px;padding:10px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;resize:none;tab-size:2}
 pre{margin:0;overflow:auto;background:#0d1115;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#9fd3b8}
 pre.bad{color:#ffb3ab}
-#log{height:96px}#log:empty::before{content:"Zde se objeví výpisy z log(...) a hlášení chyb.";color:var(--mu)}
-#clog{height:130px;margin-top:8px}#clog:empty::before{content:"Zde se objeví výstup překladače.";color:var(--mu)}
+#log{flex:1;min-height:120px}#log:empty::before{content:"Zde se objeví výpisy z log(...) a hlášení chyb.";color:var(--mu)}
+#clog{height:110px;margin-top:8px;flex:none}#clog:empty::before{content:"Zde se objeví výstup překladače.";color:var(--mu)}
 .cstat{font-size:.84rem;margin-top:8px;color:var(--mu)}.cstat.ok{color:var(--ac)}.cstat.warn{color:var(--warn)}.cstat.bad{color:var(--err)}
-.opt{display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap}.opt label{cursor:pointer}
-.si{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:10px;font-size:.92rem}.si div{white-space:nowrap}.si span{color:var(--mu);font-size:.78rem;margin-left:6px}
-.rtmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
-@media(max-width:900px){.rtmgrid{grid-template-columns:1fr}}
+.opt{display:flex;gap:16px;margin-bottom:8px;flex-wrap:wrap}.opt label{cursor:pointer}
+.si{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:8px;font-size:.92rem}.si div{white-space:nowrap}.si span{color:var(--mu);font-size:.78rem;margin-left:6px}
 #rtmcells{display:flex;gap:8px;flex-wrap:wrap;font:13px ui-monospace,Menlo,monospace;min-height:30px}
 #rtmcells:empty::before{content:"Table Terminal: buňky se objeví, když program volá sendTableTerminalMessageUSB.";color:var(--mu);font:13px Inter,sans-serif}
+.cvwrap{position:relative;flex:1;min-height:150px}
+.cvwrap canvas{position:absolute;inset:0;width:100%;height:100%;background:#0b0e11;border-radius:8px}
+.help{position:relative}.help summary{cursor:pointer;color:var(--mu);font-size:.85rem;list-style:none;border:1px solid var(--ln);border-radius:8px;padding:4px 10px}
+.help[open] summary{color:var(--tx);border-color:var(--ac)}
+.help div{position:absolute;right:0;top:36px;width:min(460px,90vw);background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;font-size:.86rem;z-index:9;box-shadow:0 8px 30px #000a}
+.help p{margin:0 0 8px}
+/* jedna obrazovka bez posouvání stránky */
+@media (min-width:1100px) and (min-height:620px){
+ html,body{height:100%;overflow:hidden}
+ .app{height:calc(100vh - 50px);grid-template-columns:minmax(0,min(calc((100vh - 200px)*1.5625),calc(100% - 470px))) minmax(0,1fr);grid-template-rows:clamp(190px,34%,320px) minmax(0,1fr)}
+ #board{flex:1 1 0;min-height:0;height:100%}
+ .cvwrap{min-height:90px}
+}
+@media (max-width:1099px),(max-height:619px){
+ .app{grid-template-columns:1fr}.app>.boardcard{grid-row:auto}
+ .pane{min-height:340px}.cvwrap{min-height:220px}
+}
 </style>
-<header><h1>Virtuální deska MIS</h1><span class="sub">PIC32MK1024MCF100 · platformMIS</span>
+<header><h1>Virtuální deska MIS</h1><span class="sub">PIC32MK1024MCF100</span>
 <div class="tools"><span id="simt" class="sub">t = 0.000 s</span>
 <button id="run" class="b">▶ Spustit</button><button id="reset" class="b">Reset desky</button>
-<select id="speed" title="Rychlost simulace"><option value="0.2">rychlost 0,2×</option><option value="1" selected>rychlost 1×</option><option value="5">rychlost 5×</option></select>
-<label class="sub" title="V režimu AUTO ovládají S4, S5, S7 a S8 simulátor kodéru"><input type="checkbox" id="auto"> režim AUTO</label></div></header>
-<div id="filewarn" hidden style="background:#5a2a1f;color:#ffd9d2;padding:10px 18px;border-bottom:1px solid #8a3d2c">Stránka je otevřená přímo ze souboru, takže se nenačtou hotové projekty ani překladač. Zavři ji a spusť <b>start.bat</b> (nebo <b>serve.py</b>), otevře se správná adresa http://localhost:8000/.</div>
-<div class="wrap">
-<div class="col">
- <div class="card"><h2>Deska</h2><svg id="board" viewBox="0 0 1000 640"></svg>
+<select id="speed" title="Rychlost simulace"><option value="0.2">0,2×</option><option value="1" selected>1×</option><option value="5">5×</option></select>
+<label class="sub" title="V režimu AUTO ovládají S4, S5, S7 a S8 simulátor kodéru"><input type="checkbox" id="auto"> AUTO</label>
+<details class="help"><summary>Ovládání</summary><div><p><b>Potenciometr</b> (červený): táhni myší nahoru a dolů, se Shiftem jemně, nebo kolečkem myši. Přesně ho nastavíš posuvníkem pod deskou.</p><p><b>Enkodér</b> (modrý): táhni doleva a doprava, nebo klikej na tlačítka pod deskou. 1 krok = 4 hrany A/B. Střed knoflíku je tlačítko S9.</p><p><b>Tlačítka</b> S1 až S8: klik myší nebo klávesy 1 až 8. Enkodér jde i šipkami vlevo a vpravo.</p><p>Program v JavaScriptu používá funkce jako v platformMIS (setLedV3, getButtonS1, …). configApplication se volá jednou, runApplication každou 1 ms. Navíc je k dispozici log(…), millis() a setServoPwm(µs, perioda µs).</p></div></details></div></header>
+<div id="filewarn" hidden style="background:#5a2a1f;color:#ffd9d2;padding:8px 18px;border-bottom:1px solid #8a3d2c">Stránka je otevřená přímo ze souboru, takže se nenačtou hotové projekty ani překladač. Zavři ji a spusť <b>start.bat</b> (nebo <b>serve.py</b>), otevře se správná adresa http://localhost:8000/.</div>
+<div class="app">
+ <section class="card boardcard"><svg id="board" viewBox="0 0 1000 640"></svg>
   <div class="ctrl">
-   <div class="row"><span class="lbl">R1 přesně</span><input id="potsl" type="range" min="-2048" max="2047" step="1" value="0" style="flex:1;min-width:160px"><b id="potval" style="min-width:48px;text-align:right">0</b><button id="potz" class="b sm">na 0</button></div>
+   <div class="row"><span class="lbl">R1 přesně</span><input id="potsl" type="range" min="-2048" max="2047" step="1" value="0" style="flex:1;min-width:140px"><b id="potval" style="min-width:48px;text-align:right">0</b><button id="potz" class="b sm">na 0</button></div>
    <div class="row" id="encrow"><span class="lbl">Enkodér</span></div>
-  </div>
-  <p class="hint">Červený knoflík (potenciometr) táhni myší nahoru a dolů, se Shiftem jemně, nebo použij kolečko myši. Modrý knoflík (enkodér) táhni doleva a doprava nebo klikej na tlačítka výše, 1 krok = 4 hrany A/B. Střed modrého knoflíku je tlačítko S9. Tlačítka S1 až S8 jdou i klávesami 1 až 8, enkodér šipkami.</p></div>
- <div class="card"><h2>Osciloskop (logické kanály, vzorek 50 µs)</h2>
-  <canvas id="scope" width="1200" height="340" style="width:100%;height:auto;background:#0b0e11;border-radius:8px"></canvas>
-  <div id="scopectl" class="row" style="margin-top:10px"></div></div>
-</div>
-<div class="col">
- <div class="card"><h2>Program</h2>
-  <div class="tabs"><button class="tab on" id="tabjs">JavaScript</button><button class="tab" id="tabc">C projekt</button></div>
-  <div id="pjs"><div class="row" style="margin-bottom:8px"><span class="lbl">Ukázka</span><select id="jssel" style="flex:1;min-width:0"></select></div>
-   <textarea id="code" spellcheck="false"></textarea>
-   <p class="hint">Funkce jsou stejné jako v platformMIS (setLedV3, getButtonS1, getPotentiometerValue, …). configApplication se zavolá jednou, runApplication každou 1 ms. Navíc: log(…), millis(), setServoPwm(µs, perioda µs).</p></div>
-  <div id="pc" hidden>
-   <div class="opt"><label><input type="radio" name="csrc" id="srcdisk" checked> Moje složka z disku</label><label><input type="radio" name="csrc" id="srcready"> Hotová ukázka</label></div>
-   <div id="readybox" hidden><div class="row"><span class="lbl">Projekt</span><select id="readysel" style="flex:1"></select></div>
-    <p class="hint">Hotové projekty z předmětu, přeložené předem. Spustíš je tlačítkem Spustit nahoře.</p></div>
-   <div id="diskbox">
-    <div class="row"><button id="pickdir" class="b pri">Vybrat složku…</button><button id="reopen" class="b" hidden></button><input type="file" id="dirin" webkitdirectory multiple hidden></div>
-    <div class="row" style="margin-top:10px"><span id="dirname" class="sub">Složka není vybraná</span><span id="pcount" class="sub"></span></div>
-    <div class="row" style="margin-top:8px"><select id="psel" hidden style="flex:1;min-width:0"></select></div>
-    <div class="row" style="margin-top:10px"><button id="compile" class="b pri" disabled>Přeložit a spustit</button><label class="sub"><input type="checkbox" id="autocomp" checked> při uložení souboru přeložit znovu</label></div>
-    <p class="hint" id="fsahint">Vyber složku projektu (končí na .X) nebo celou složku MPLABXProjects, simulátor projekty najde. Složka se jen čte. Po uložení v MPLAB X se projekt sám přeloží a znovu spustí.</p>
-    <div id="cstat" class="cstat"></div><pre id="clog"></pre>
-   </div>
-  </div>
-  <div class="hd" style="margin:14px 0 6px"><span>Konzole</span><button id="logclr" class="b sm">Vymazat</button></div>
-  <pre id="log"></pre>
- </div>
- <div class="card"><h2>Servo pohon</h2><svg id="servo" viewBox="0 0 440 330" style="max-width:500px;margin:0 auto"></svg><div id="servoinfo" class="si"></div>
-  <p class="hint">0° odpovídá 1 ms, 80° odpovídá 2 ms, perioda 20 ms. Přepínač vlevo je odkládací nebo pracovní poloha.</p></div>
-</div>
-<div class="card full"><h2>RTM: PC terminál (Table Terminal, graf, Command Editor)</h2>
- <div class="rtmgrid"><div><div id="rtmcells"></div>
-  <div class="row" style="margin-top:12px"><span class="lbl" style="min-width:0">CMD</span><input id="rc" type="number" value="1" style="width:76px"><span class="lbl" style="min-width:0">P1</span><input id="rp1" type="number" value="0" style="width:84px"><span class="lbl" style="min-width:0">P2</span><input id="rp2" type="number" value="0" style="width:84px"><button id="rsend" class="b">Poslat příkaz</button></div>
-  <p class="hint">Funguje u C projektů, které volají messenger (PWM, PLC, DEK, RTM). Kódování zpráv je v simulátoru odhad (16bit, nižší bajt první).</p></div>
-  <canvas id="rtmg" width="900" height="260" style="width:100%;height:auto;background:#0b0e11;border-radius:8px"></canvas></div></div>
+  </div></section>
+ <section class="card scopecard"><h2>Osciloskop (logické kanály, vzorek 50 µs)</h2>
+  <div class="cvwrap"><canvas id="scope"></canvas></div>
+  <div id="scopectl" class="row" style="margin-top:8px"></div></section>
+ <section class="card tabcard">
+  <div class="tabs" id="rtabs"><button class="tab on" data-p="pservo">Servo</button><button class="tab" data-p="prtm">RTM terminál</button><button class="tab" data-p="pprog">Program</button><button class="tab" data-p="pcons">Konzole<i id="cbadge" hidden></i></button></div>
+  <div class="pane" id="pservo"><svg id="servo" viewBox="0 0 440 330" style="flex:1;min-height:0;max-width:520px;margin:0 auto"></svg><div id="servoinfo" class="si"></div></div>
+  <div class="pane" id="prtm" hidden>
+   <div id="rtmcells"></div>
+   <div class="cvwrap" style="margin-top:8px"><canvas id="rtmg"></canvas></div>
+   <div class="row" style="margin-top:8px"><span class="lbl" style="min-width:0">CMD</span><input id="rc" type="number" value="1" style="width:70px"><span class="lbl" style="min-width:0">P1</span><input id="rp1" type="number" value="0" style="width:78px"><span class="lbl" style="min-width:0">P2</span><input id="rp2" type="number" value="0" style="width:78px"><button id="rsend" class="b">Poslat příkaz</button></div>
+   <p class="hint">Funguje u C projektů, které volají messenger (PWM, PLC, DEK, RTM). CMD zadej číslem a odešli. Kódování zpráv je v simulátoru odhad.</p></div>
+  <div class="pane" id="pprog" hidden>
+   <div class="tabs"><button class="tab on" id="tabjs">JavaScript</button><button class="tab" id="tabc">C projekt</button></div>
+   <div id="pjs" class="pane" style="overflow:visible"><div class="row" style="margin-bottom:8px"><span class="lbl">Ukázka</span><select id="jssel" style="flex:1;min-width:0"></select></div>
+    <textarea id="code" spellcheck="false"></textarea></div>
+   <div id="pc" class="pane" hidden>
+    <div class="opt"><label><input type="radio" name="csrc" id="srcdisk" checked> Moje složka z disku</label><label><input type="radio" name="csrc" id="srcready"> Hotová ukázka</label></div>
+    <div id="readybox" hidden><div class="row"><span class="lbl">Projekt</span><select id="readysel" style="flex:1"></select></div>
+     <p class="hint">Hotové projekty z předmětu, přeložené předem. Spustíš je tlačítkem Spustit nahoře.</p></div>
+    <div id="diskbox">
+     <div class="row"><button id="pickdir" class="b pri">Vybrat složku…</button><button id="reopen" class="b" hidden></button><input type="file" id="dirin" webkitdirectory multiple hidden></div>
+     <div class="row" style="margin-top:8px"><span id="dirname" class="sub">Složka není vybraná</span><span id="pcount" class="sub"></span></div>
+     <div class="row" style="margin-top:6px"><select id="psel" hidden style="flex:1;min-width:0"></select></div>
+     <div class="row" style="margin-top:8px"><button id="compile" class="b pri" disabled>Přeložit a spustit</button><label class="sub"><input type="checkbox" id="autocomp" checked> při uložení souboru přeložit znovu</label></div>
+     <p class="hint" id="fsahint">Vyber složku projektu (končí na .X) nebo celou složku MPLABXProjects. Složka se jen čte. Po uložení v MPLAB X se projekt sám přeloží a znovu spustí.</p>
+     <div id="cstat" class="cstat"></div><pre id="clog"></pre>
+    </div>
+   </div></div>
+  <div class="pane" id="pcons" hidden><div class="row" style="justify-content:flex-end;margin-bottom:6px"><button id="logclr" class="b sm">Vymazat</button></div><pre id="log"></pre></div>
+ </section>
 </div>
 <script>
 (function(){
@@ -132,9 +142,9 @@ API.isUserMode=function(){return !W.auto};API.isAutoMode=function(){return W.aut
 API.setServoPwm=function(highUs,periodUs){W.pwm.high=Math.max(0,highUs);W.pwm.per=periodUs||20000;W.pwm.run=true};
 API.setPwmDuty8=function(v){W.pwm.high=1000+Math.max(0,Math.min(255,v))*1000/255;W.pwm.per=20000;W.pwm.run=true};
 API.millis=function(){return Math.floor(W.us/1000)};
-API.log=function(){var s=[].slice.call(arguments).join(' ');var l=$('log');l.textContent+=s+'\n';l.scrollTop=l.scrollHeight};
+API.log=function(){var s=[].slice.call(arguments).join(' ');var l=$('log');l.textContent+=s+'\n';l.scrollTop=l.scrollHeight;if($('pcons').hidden)$('cbadge').hidden=false};
 API.DELAY_ms=500;API.NOT=function(x){return !x};
-function logErr(e){API.log('CHYBA: '+(e&&e.message||e))}
+function logErr(e){API.log('CHYBA: '+(e&&e.message||e));showPane(/Překlad|vyber složku|Vyber složku/i.test(String(e&&e.message||e))?'pprog':'pcons')}
 /* ---------- deska (SVG 1000 x 640) ---------- */
 var B=$('board'),BW=1000,BH=640;
 function txt(x,y,t,size,fill,anchor,weight,parent){return el('text',{x:x,y:y,'text-anchor':anchor||'middle',fill:fill||'#cfe9d9','font-size':size||14,'font-weight':weight||400,'pointer-events':'none'},parent||B,t)}
@@ -253,13 +263,14 @@ var ts=document.createElement('select');ts.style.cssText='background:#0b0e11;col
 [0.1,0.2,0.5,1,2,5,10,20].forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v+' ms/dílek';if(v===tdiv)o.selected=true;ts.appendChild(o)});ts.onchange=function(){tdiv=+ts.value};sc.appendChild(ts);
 var fb=document.createElement('button');fb.textContent='Zastavit zobrazení';fb.className='b';fb.onclick=function(){frozen=!frozen;fb.textContent=frozen?'Pokračovat':'Zastavit zobrazení'};sc.appendChild(fb);
 var cv=$('scope'),cx=cv.getContext('2d');
-function drawScope(){var w=cv.width,h=cv.height;cx.fillStyle='#0b0e11';cx.fillRect(0,0,w,h);cx.strokeStyle='#1d2630';cx.lineWidth=1;
+function fitCanvas(c){var d=window.devicePixelRatio||1,w=Math.max(100,Math.round(c.clientWidth*d)),h=Math.max(60,Math.round(c.clientHeight*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function drawScope(){var K=fitCanvas(cv);var w=cv.width,h=cv.height;cx.fillStyle='#0b0e11';cx.fillRect(0,0,w,h);cx.strokeStyle='#1d2630';cx.lineWidth=1;
  for(var i=0;i<=10;i++){cx.beginPath();cx.moveTo(i*w/10,0);cx.lineTo(i*w/10,h);cx.stroke()}
  var lane=h/NCH;for(i=0;i<=NCH;i++){cx.beginPath();cx.moveTo(0,i*lane);cx.lineTo(w,i*lane);cx.stroke()}
  var n=Math.min(CAP,Math.round(tdiv*10*1000/50));if(!frozen)W.snap=head;var h0=W.snap==null?head:W.snap;
- for(var c=0;c<NCH;c++){cx.strokeStyle=colors[c];cx.lineWidth=2.5;cx.beginPath();var top=c*lane+lane*0.2,bot=c*lane+lane*0.8;
+ for(var c=0;c<NCH;c++){cx.strokeStyle=colors[c];cx.lineWidth=2*K;cx.beginPath();var top=c*lane+lane*0.2,bot=c*lane+lane*0.8;
   for(var k=0;k<n;k++){var idx=(h0-n+k+CAP*2)%CAP;var x=k/n*w,y=buf[c][idx]?top:bot;if(k===0)cx.moveTo(x,y);else{cx.lineTo(x,prevY);cx.lineTo(x,y)}var prevY=y;}
-  cx.lineTo(w,prevY);cx.stroke();cx.fillStyle=colors[c];cx.font='600 17px sans-serif';cx.fillText('CH'+(c+1)+' '+chSel[c],8,c*lane+22)}}
+  cx.lineTo(w,prevY);cx.stroke();cx.fillStyle=colors[c];cx.font='600 '+Math.round(14*K)+'px sans-serif';cx.fillText('CH'+(c+1)+' '+chSel[c],8*K,c*lane+20*K)}}
 /* ---------- simulační smyčka ---------- */
 function substep(){ // 50 us
  var dtS=50e-6;
@@ -299,8 +310,8 @@ P['Servo: kmitání 0 až 80 stupňů']='var t = 0, dir = 1, h = 1000;\nfunction
 var rtm={cells:{},series:[[],[],[]],rx:[]};
 function cstr(mem,p){var s='';while(mem[p])s+=String.fromCharCode(mem[p++]);return s}
 function rtmCell(id,t){rtm.cells[id]=t;var e=document.getElementById('cell'+id);if(!e){e=document.createElement('div');e.id='cell'+id;e.style.cssText='background:#0b0e11;border:1px solid #2e3742;border-radius:6px;padding:4px 8px;color:#9fd3b8';$('rtmcells').appendChild(e)}e.textContent=id+': '+t}
-function drawRtm(){var c=$('rtmg'),x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#0b0e11';x.fillRect(0,0,w,h);var all=[].concat.apply([],rtm.series);if(!all.length)return;var mn=Math.min.apply(null,all.concat([0])),mx=Math.max.apply(null,all.concat([1]));
- var cl=['#ffd44e','#4cc3ff','#ff6fd8'];rtm.series.forEach(function(s,k){if(!s.length)return;x.strokeStyle=cl[k];x.lineWidth=1.6;x.beginPath();s.forEach(function(v,i){var px=i/Math.max(1,299)*w,py=h-6-(v-mn)/(mx-mn||1)*(h-12);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()});x.fillStyle='#8d99a6';x.font='11px sans-serif';x.fillText(mx+'',4,12);x.fillText(mn+'',4,h-4)}
+function drawRtm(){var c=$('rtmg'),x=c.getContext('2d'),K=fitCanvas(c),w=c.width,h=c.height;x.fillStyle='#0b0e11';x.fillRect(0,0,w,h);var all=[].concat.apply([],rtm.series);if(!all.length)return;var mn=Math.min.apply(null,all.concat([0])),mx=Math.max.apply(null,all.concat([1]));
+ var cl=['#ffd44e','#4cc3ff','#ff6fd8'];rtm.series.forEach(function(s,k){if(!s.length)return;x.strokeStyle=cl[k];x.lineWidth=1.6;x.beginPath();s.forEach(function(v,i){var px=i/Math.max(1,299)*w,py=h-6-(v-mn)/(mx-mn||1)*(h-12);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()});x.fillStyle='#8d99a6';x.font=Math.round(12*K)+'px sans-serif';x.fillText(mx+'',4,14*K);x.fillText(mn+'',4,h-4)}
 function makeHw(inst){
  var ex=inst.exports,mem8=new Uint8Array(ex.memory.buffer),m32=new Uint32Array(ex.memory.buffer);
  function A(n){return ex[n].value>>2}
@@ -415,6 +426,9 @@ $('potsl').addEventListener('input',function(){setPot(+this.value+2048)});$('pot
 try{var sm=localStorage.getItem('mis-sim-mode');if(sm==='c')setMode('c')}catch(e){}
 requestAnimationFrame(frame);
 if(location.protocol==='file:')$('filewarn').hidden=false;
+/* pravý panel: záložky Servo / RTM / Program / Konzole */
+function showPane(id){Array.prototype.forEach.call(document.querySelectorAll('#rtabs .tab'),function(b){b.classList.toggle('on',b.dataset.p===id)});['pservo','prtm','pprog','pcons'].forEach(function(p){$(p).hidden=p!==id});if(id==='pcons')$('cbadge').hidden=true}
+Array.prototype.forEach.call(document.querySelectorAll('#rtabs .tab'),function(b){b.onclick=function(){showPane(b.dataset.p)}});
 /* ---------- C projekt z disku (složka MPLAB X) ---------- */
 var PRJ={dir:null,all:[],roots:[],sel:'',sig:'',server:null,busy:false,name:''};
 var SKIP={build:1,dist:1,debug:1,nbproject:1,'.git':1,'.vscode':1,queuelogs:1,'_build':1,'.idea':1,node_modules:1,'$recycle.bin':1};
