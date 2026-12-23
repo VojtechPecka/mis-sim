@@ -7,7 +7,7 @@ osciloskop, servo a RTM terminál. Neoficiální pomůcka na zkoušení kódu, n
 Stránka, která se tváří jako deska s PIC32MK. Spustí tvůj C projekt z MPLAB X a ty vidíš, co by udělal na desce.
 
 ## Jak to spustit
-**Bez instalace (stačí Chrome nebo Edge):** otevři stránku simulátoru (odkaz od autora). Překladač C se při prvním překladu stáhne sám (asi 30 MB, jednou) a pak se pamatuje. Nic neinstaluješ.
+**Bez instalace (stačí Chrome nebo Edge):** otevři **https://vojtechpecka.github.io/mis-sim/**. Překladač C se při prvním překladu stáhne sám (asi 30 MB, jednou) a pak se pamatuje. Nic neinstaluješ.
 
 **Rychleji a bez internetu (volitelné, Windows):**
 1. Stáhni repozitář: na GitHubu **Code → Download ZIP** a ZIP rozbal.
@@ -53,7 +53,7 @@ git push
 
 Bez gitu to jde taky: na GitHubu **Add file → Upload files**, přetáhni soubory a dole klikni na **Commit changes**.
 
-## Důležité
-- **Repozitář nech Private** a dej přístup jen lidem, kterým věříš.
-- Do veřejného repa nedávej složku `wasm/`, jsou v ní odevzdané úlohy.
+## Poznámky
+- Složka `yowasp/` je překladač clang pro WebAssembly (projekt YoWASP, licence ISC). Stránka ho bere z internetu a když se to nepovede, z této složky.
+- Složka `wasm/` jsou hotové přeložené ukázky.
 - Hesla ani tokeny nikam nepiš.
