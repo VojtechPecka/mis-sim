@@ -3,21 +3,53 @@
 Studentský simulátor desky z předmětu B1B14MIS: LED V1 až V24, tlačítka S1 až S8, potenciometr, kvadraturní enkodér,
 osciloskop, servo a RTM terminál. Neoficiální pomůcka na zkoušení kódu, nenahrazuje test na skutečné desce.
 
-## Spuštění
-- **Windows:** dvojklik na `start.bat` (nepotřebuje Python).
-- **Mac / Linux / Windows s Pythonem:** `python3 serve.py` a otevři http://localhost:8000.
-- Dvojklik na `index.html` nestačí, prohlížeč by nenačetl soubory `.wasm`.
+## Co to je
+Stránka, která se tváří jako deska s PIC32MK. Spustí tvůj C projekt z MPLAB X a ty vidíš, co by udělal na desce.
 
-## Vlastní C projekt z MPLAB X
-1. Překladač LLVM je zdarma a instaluje se jednou: `start.bat` ho při prvním spuštění nabídne nainstalovat sám (stačí odpovědět A). Ručně: Windows `winget install LLVM.LLVM`, Mac `brew install llvm lld`, Linux `apt install clang lld`.
-2. V simulátoru otevři záložku **C projekt**, klikni na **Vybrat složku…** a vyber složku projektu (končí na `.X`)
-   nebo celou složku `MPLABXProjects`. Simulátor najde projekty a složku jen čte.
-3. **Přeložit a spustit.** Po uložení souboru v MPLAB X se projekt (v Chrome a Edge) sám přeloží a znovu spustí.
+## Jak to spustit (Windows)
+1. Stáhni repozitář: na GitHubu **Code → Download ZIP** a ZIP rozbal.
+2. Ve složce dvakrát klikni na **`start.bat`**.
+3. Poprvé se nabídne instalace LLVM (překladač). Odpověz **A** a počkej. Je to zdarma a jen jednou.
+4. Otevře se prohlížeč se simulátorem. **Černé okno nezavírej**, běží v něm server. Až skončíš, zavři ho.
 
-Přeloží se všechny `.c` ve složce projektu kromě `platformMainMK.c` a souborů s `main()`. Z projektu se používá jeho
-`platformMIS32mk.h`. Knihovnu platformMIS a registry simulátor nahrazuje vlastní verzí ve složce `rt/`.
+**Nikdy neotvírej `index.html` dvojklikem.** Vyskočí „Failed to fetch“, protože bez serveru se nic nepřeloží.
 
-## Co to umí a neumí
-Emulovaný je Timer 2 a OC16 s přerušením, tlačítka, LED, potenciometr, enkodér, PWM do serva a messenger (RTM).
-Mapování LED V9 až V12 a kódování zpráv messengeru je odhad. Capture, ADC a další časovače nejsou emulované.
-Pokud projekt volá funkci, kterou simulátor nemá, hlášení ji pojmenuje.
+## Jak spustit svůj projekt
+1. Vpravo nahoře klikni na **Ovládání** a vyber složku s projekty (obvykle `C:\Users\<ty>\MPLABXProjects`).
+2. Vyber svůj projekt `.X`. Simulátor ho sám přeloží.
+3. Klikni na **Spustit**.
+4. Když v kódu něco změníš a uložíš, přeloží se znovu sám.
+
+## Ovládání
+- **S1–S8**: klikej myší nebo mačkej klávesy **1–8**.
+- **Potenciometr**: knoflík, kolečko myši, posuvník, tlačítka ◀ ▶ nebo napsat číslo. K tomu rychlá tlačítka min / −1024 / 0 / +1024 / max.
+- **Kodér**: šipky na klávesnici nebo tlačítka pod deskou. **S9** je stisk.
+- **Záložky vpravo**: Servo, RTM terminál, Program, Konzole.
+- **Když něco nejde**, koukni do záložky **Konzole**. Červená tečka znamená, že tam je chyba.
+
+## Nejčastější problémy
+| Hláška | Co s tím |
+|---|---|
+| Failed to fetch | Okno `start.bat` je zavřené, nebo jsi otevřel `index.html` dvojklikem. Spusť znovu `start.bat`. |
+| Projekt volá funkci X(), kterou simulátor nemá | Simulátor tuhle funkci zatím neumí. Napiš její název. |
+| Nic se nezměnilo po aktualizaci | Stiskni **Ctrl+F5**. |
+
+## Git, nejkratší verze
+**Stáhnout nejnovější verzi**
+```
+git pull
+```
+
+**Nahrát svoje změny** (ve složce repozitáře)
+```
+git add -A
+git commit -m "popis co jsem změnil"
+git push
+```
+
+Bez gitu to jde taky: na GitHubu **Add file → Upload files**, přetáhni soubory a dole klikni na **Commit changes**.
+
+## Důležité
+- **Repozitář nech Private** a dej přístup jen lidem, kterým věříš.
+- Do veřejného repa nedávej složku `wasm/`, jsou v ní odevzdané úlohy.
+- Hesla ani tokeny nikam nepiš.
