@@ -124,7 +124,8 @@ pre.bad{color:#ffb3ab}
     <div id="readybox" hidden><div class="row"><span class="lbl">Projekt</span><select id="readysel" style="flex:1"></select></div>
      <p class="hint">Hotové projekty z předmětu, přeložené předem. Spustíš je tlačítkem Spustit nahoře.</p></div>
     <div id="diskbox">
-     <div class="row"><button id="pickdir" class="b pri">Vybrat složku…</button><button id="reopen" class="b" hidden></button><input type="file" id="dirin" webkitdirectory multiple hidden></div>
+     <div class="row"><button id="pickdir" class="b pri">Vybrat složku…</button><button id="reopen" class="b" hidden></button><button id="cpath" class="b" title="Zkopíruje cestu ke složce MPLABXProjects, pak ji vložíš do okna výběru">Zkopírovat cestu</button><input type="file" id="dirin" webkitdirectory multiple hidden></div>
+     <p class="hint" id="pathhint" style="margin:8px 0 0"></p>
      <div class="row" style="margin-top:8px"><span id="dirname" class="sub">Složka není vybraná</span><span id="pcount" class="sub"></span></div>
      <div class="row" style="margin-top:6px"><select id="psel" hidden style="flex:1;min-width:0"></select></div>
      <div class="row" style="margin-top:8px"><button id="compile" class="b pri" disabled>Přeložit a spustit</button><label class="sub"><input type="checkbox" id="autocomp" checked> při uložení souboru přeložit znovu</label></div>
@@ -579,8 +580,13 @@ function sigOf(){return selFiles().map(function(e){return e.path+':'+e.file.size
 /* výběr složky */
 function afterPick(){PRJ.sig=sigOf();if(!PRJ.all.length){cst('Ve složce jsem nenašel žádné soubory .c ani .h. Vyber složku projektu (končí na .X) nebo nadřazenou složku s projekty.','warn');return}
  cst('Připraveno. Stiskni Přeložit a spustit.','')}
+var MPATH=/Win/i.test(navigator.platform||navigator.userAgent||'')?'%USERPROFILE%\\MPLABXProjects':'~/MPLABXProjects';
+function copyPath(){try{return navigator.clipboard.writeText(MPATH).then(function(){return true},function(){return false})}catch(e){return Promise.resolve(false)}}
+function pathHint(ok){$('pathhint').innerHTML='Projekty z MPLAB X bývají ve složce <b>'+(/Win/i.test(navigator.platform||'')?'C:\\Users\\<tvé jméno>\\MPLABXProjects':'~/MPLABXProjects')+'</b>.'+' Po kliknutí na <b>Vybrat složku</b> se cesta <b>'+MPATH+'</b> zkopíruje: v okně výběru klikni do adresního řádku nahoře, stiskni <b>Ctrl+V</b> a <b>Enter</b>, pak dej Vybrat složku.'}
+pathHint(false);
+$('cpath').onclick=async function(){var ok=await copyPath();$('cpath').textContent=ok?'Zkopírováno ✓':'Nepovedlo se, napiš ručně';setTimeout(function(){$('cpath').textContent='Zkopírovat cestu'},2500)};
 async function pickDir(){
- if(supportsFSA){try{var h=await window.showDirectoryPicker({mode:'read',id:'mis-sim'})}catch(e){return}
+ if(supportsFSA){copyPath();try{var h=await window.showDirectoryPicker({mode:'read',id:'mis-sim'})}catch(e){return}
   await useHandle(h,true)}
  else $('dirin').click()}
 async function useHandle(h,remember){PRJ.dir=h;var out=[];cst('Načítám složku…');try{await scanFSA(h,'',0,out)}catch(e){cst('Složku se nepodařilo přečíst: '+e.message,'bad');return}
