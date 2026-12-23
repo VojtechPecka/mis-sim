@@ -5,7 +5,7 @@ Neoficiální pomůcka na zkoušení kódu, nenahrazuje test na skutečné desce
 
 ## Spuštění
 Online: otevři `index.html` přes webový server (soubor `.wasm` se z disku dvojklikem nenačte).
-Lokálně: ve složce spusť `python3 -m http.server 8000` a otevři http://localhost:8000.
+Lokálně (Windows): dvojklik na `start.bat` (bez Pythonu). Jinak `python3 -m http.server 8000`.
 GitHub Pages: Settings, Pages, Deploy from a branch, main, / (root).
 
 ## Co to umí
