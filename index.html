@@ -55,7 +55,7 @@ pre.bad{color:#ffb3ab}
 /* jedna obrazovka bez posouvání stránky */
 @media (min-width:1100px) and (min-height:620px){
  html,body{height:100%;overflow:hidden}
- .app{height:calc(100vh - 50px);grid-template-columns:minmax(0,min(calc((100vh - 200px)*1.5625),calc(100% - 470px))) minmax(0,1fr);grid-template-rows:clamp(190px,34%,320px) minmax(0,1fr)}
+ .app{height:calc(100vh - 50px);grid-template-columns:minmax(0,min(calc((100vh - 200px)*1.5625),calc(100% - 470px))) minmax(0,1fr);grid-template-rows:clamp(230px,38%,340px) minmax(0,1fr)}
  #board{flex:1 1 0;min-height:0;height:100%}
  .cvwrap{min-height:90px}
 }
@@ -76,6 +76,7 @@ pre.bad{color:#ffb3ab}
   <div class="ctrl">
    <div class="row"><span class="lbl">R1 přesně</span><input id="potsl" type="range" min="-2048" max="2047" step="1" value="0" style="flex:1;min-width:140px"><b id="potval" style="min-width:48px;text-align:right">0</b><button id="potz" class="b sm">na 0</button></div>
    <div class="row" id="encrow"><span class="lbl">Enkodér</span></div>
+   <div class="row"><span class="lbl">Zákmity S1 až S8</span><select id="bounce" title="Simulace zákmitů mechanických kontaktů"><option value="0">vypnuto</option><option value="2">2 ms</option><option value="5">5 ms</option><option value="10">10 ms</option><option value="20">20 ms</option></select><button id="scopetest" class="b sm" title="CH1 = tl. S1 (surový signál), CH2 = LED V1, CH3 = tl. S2, CH4 = LED V2, 2 ms/dílek">Osciloskop pro test filtru</button></div>
   </div></section>
  <section class="card scopecard"><h2>Osciloskop (logické kanály, vzorek 50 µs)</h2>
   <div class="cvwrap"><canvas id="scope"></canvas></div>
@@ -119,14 +120,15 @@ var W={us:0,btn:[],led:[],cled:{HL:0,A:0,B:0,LL:0},pot:2048,sw:false,ph:0,queue:
  sim:{on:0,dir:1,up:0,down:0,f:50},auto:false,convOn:false,servoOn:false,servoSw:'pracovni',
  pwm:{high:1500,per:20000,run:false},angle:40,speed:1,running:false,t0:0,acc:0,user:null,tick:0};
 for(var i=0;i<=24;i++)W.led[i]=0;for(i=0;i<=9;i++)W.btn[i]=false;
-function resetWorld(){W.wasm=null;W.us=0;W.tick=0;for(var i=0;i<=24;i++)W.led[i]=0;W.cled={HL:0,A:0,B:0,LL:0};W.queue=[];W.ph=0;if(typeof rtmReset==='function')rtmReset();
+W.bms=0;W.raw=[];W.bnc=[];W.bprev=[];
+function resetWorld(){W.wasm=null;W.us=0;W.tick=0;for(var i=0;i<=24;i++)W.led[i]=0;W.cled={HL:0,A:0,B:0,LL:0};W.queue=[];W.ph=0;W.raw=[];W.bnc=[];W.bprev=[];if(typeof rtmReset==='function')rtmReset();
  W.sim={on:0,dir:1,up:0,down:0,f:50};W.convOn=false;W.servoOn=false;W.pwm={high:1500,per:20000,run:false};W.angle=40;clearScope()}
 function qa(){var f=W.ph-Math.floor(W.ph);return f>=0.25&&f<0.75?1:0}
 function qb(){var f=W.ph-Math.floor(W.ph);return f>=0.5?1:0}
 function pwmLevel(){return W.pwm.run&&(W.us%W.pwm.per)<W.pwm.high?1:0}
 /* ---------- API platformMIS ---------- */
 var API={};
-function btnVal(n){if(W.auto&&(n==4||n==5||n==7||n==8))return false;return !!W.btn[n]}
+function btnVal(n){if(W.auto&&(n==4||n==5||n==7||n==8))return false;return W.bms?!!W.raw[n]:!!W.btn[n]}
 for(i=1;i<=8;i++)(function(n){API['getButtonS'+n]=function(){return btnVal(n)}})(i);
 for(i=1;i<=24;i++)(function(n){API['setLedV'+n]=function(v){W.led[n]=v?1:0}})(i);
 API.setLed=function(n,v){if(n>=1&&n<=24)W.led[n]=v?1:0};
@@ -257,12 +259,14 @@ function sig(k){switch(k){case 'A':return qa();case 'B':return qb();case 'PWM':r
  if(k[0]==='L')return W.led[+k.slice(1)];if(k[0]==='S')return btnVal(+k.slice(1))?1:0;return 0}
 function sample(){for(var c=0;c<NCH;c++)buf[c][head]=sig(chSel[c]);head=(head+1)%CAP}
 function clearScope(){for(var c=0;c<NCH;c++)buf[c].fill(0);lastSig=''}
-var sc=$('scopectl'),colors=['#ffd44e','#4cc3ff','#ff6fd8','#6fe08a'];
+var chEls=[],sc=$('scopectl'),colors=['#ffd44e','#4cc3ff','#ff6fd8','#6fe08a'];
 chSel.forEach(function(v,c){var s=document.createElement('select');s.style.cssText='background:#0b0e11;color:'+colors[c]+';border:1px solid #2e3742;border-radius:6px;padding:3px';
  SRC.forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent='CH'+(c+1)+' '+p[1];if(p[0]===v)o.selected=true;s.appendChild(o)});
- s.onchange=function(){chSel[c]=s.value};sc.appendChild(s)});
+ s.onchange=function(){chSel[c]=s.value};chEls[c]=s;sc.appendChild(s)});
 var ts=document.createElement('select');ts.style.cssText='background:#0b0e11;color:#e4e8ec;border:1px solid #2e3742;border-radius:6px;padding:3px';
 [0.1,0.2,0.5,1,2,5,10,20].forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v+' ms/dílek';if(v===tdiv)o.selected=true;ts.appendChild(o)});ts.onchange=function(){tdiv=+ts.value};sc.appendChild(ts);
+function setScopeCh(a,td){chSel=a.slice();chEls.forEach(function(e,i){e.value=chSel[i]});tdiv=td;ts.value=td;lastSig=''}
+window.__setScopeCh=setScopeCh;
 var fb=document.createElement('button');fb.textContent='Zastavit zobrazení';fb.className='b';fb.onclick=function(){frozen=!frozen;fb.textContent=frozen?'Pokračovat':'Zastavit zobrazení'};sc.appendChild(fb);
 var cv=$('scope'),cx=cv.getContext('2d');
 function fitCanvas(c){var d=window.devicePixelRatio||1,w=Math.max(100,Math.round(c.clientWidth*d)),h=Math.max(60,Math.round(c.clientHeight*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
@@ -279,6 +283,11 @@ function substep(){ // 50 us
  var dtS=50e-6;
  if(W.sim.on){W.ph+=W.sim.dir*W.sim.f*dtS}
  else if(W.queue.length&&((W.us/50|0)%100===0)){W.ph+=W.queue.shift()*0.25}
+ if(W.bms){for(var n=1;n<=8;n++){var want=!!W.btn[n];
+  if(want!==!!W.bprev[n]){W.bprev[n]=want;W.bnc[n]={until:W.us+W.bms*1000,next:W.us+100+Math.floor(Math.random()*8)*50};W.raw[n]=want}
+  var bb=W.bnc[n];
+  if(bb){if(W.us>=bb.until){W.raw[n]=want;W.bnc[n]=null}else if(W.us>=bb.next){W.raw[n]=!W.raw[n];bb.next=W.us+100+Math.floor(Math.random()*8)*50}}}}
+ else{for(var m=1;m<=8;m++){W.raw[m]=!!W.btn[m];W.bprev[m]=!!W.btn[m]}}
  W.us+=50;sample()}
 function tick(){
  if(W.auto){/* tlačítka S4,5,7,8 ovládají simulátor */
@@ -310,6 +319,7 @@ P['Tlačítka: filtr zákmitů a paměť']='// S1 přepíná paměť (jako MAN/P
 P['Dekodér kvadratury CNT 0 až 255']='// automat podle tabule: stavy 00,10,11,01 (A,B), vpřed CNT++, vzad CNT--\nvar gray = [0, 2, 3, 1];\nvar cnt = 0, st = -1;\n\nfunction configApplication() {\n  setSimulatorOn(0);   // v režimu USER: můžeš zapnout simulátor kodéru\n}\n\nfunction runApplication() {\n  var ab = (getCoderChannelA() ? 2 : 0) | (getCoderChannelB() ? 1 : 0);\n  var s = gray.indexOf(ab);\n  if (st < 0) { st = s; return; }\n  var d = (s - st + 4) % 4;\n  if (d === 1) { if (cnt < 255) cnt++; }\n  else if (d === 3) { if (cnt > 0) cnt--; }\n  else if (d === 2) { log("chyba: změna obou bitů, t=" + millis() + " ms"); }\n  st = s;\n  for (var i = 1; i <= 8; i++) setLed(i, (cnt >> (i - 1)) & 1);\n  setCoderLedA(getCoderChannelA());\n  setCoderLedB(getCoderChannelB());\n}\n';
 P['Servo: poloha z potenciometru']='// potenciometr 0 až 4095 -> 1 až 2 ms -> 0 až 80 stupňů\nfunction configApplication() {\n  setEnableConverter();\n  setEnableServo();\n}\n\nfunction runApplication() {\n  var v = getPotentiometerValue() + 2048;   // -2048..2047 -> 0..4095\n  setServoPwm(1000 + v * 1000 / 4095, 20000);   // doba H v µs, perioda v µs\n  setV12toV23Value(Math.round(getAdc1Value()));   // zpětná vazba polohy\n  setLedV1(getButtonS3());\n  if (getButtonS3()) setDisableServo(); else setEnableServo();\n}\n';
 P['Servo: kmitání 0 až 80 stupňů']='var t = 0, dir = 1, h = 1000;\nfunction configApplication() { setEnableConverter(); setEnableServo(); }\nfunction runApplication() {\n  h += dir * 2.5;                 // 2,5 µs za 1 ms\n  if (h >= 2000) { h = 2000; dir = -1; }\n  if (h <= 1000) { h = 1000; dir = 1; }\n  setServoPwm(h, 20000);\n  setLedV2(dir > 0);\n}\n';
+P['Tlačítko bez filtru (ukázka zákmitů)']='// S1 bez filtru: každá hrana zákmitu přepne V1. Zapni zákmity pod deskou.\nvar last = false, v1 = false, n = 0;\n\nfunction configApplication() {}\n\nfunction runApplication() {\n  var s = getButtonS1();\n  if (s && !last) { v1 = !v1; n++; log("hrana " + n + " v čase " + millis() + " ms"); }\n  last = s;\n  setLedV1(v1);\n}\n';
 var rtm={cells:{},series:[[],[],[]],rx:[],t0:0,dirty:true};
 function rtmReset(){rtm.series=[[],[],[]];rtm.t0=W.us;rtm.dirty=true}
 function cstr(mem,p){var s='';while(mem[p])s+=String.fromCharCode(mem[p++]);return s}
@@ -452,6 +462,8 @@ if(location.protocol==='file:')$('filewarn').hidden=false;
 function showPane(id){Array.prototype.forEach.call(document.querySelectorAll('#rtabs .tab'),function(b){b.classList.toggle('on',b.dataset.p===id)});['pservo','prtm','pprog','pcons'].forEach(function(p){$(p).hidden=p!==id});if(id==='pcons')$('cbadge').hidden=true;rtm.dirty=true}
 window.addEventListener('resize',function(){rtm.dirty=true})
 Array.prototype.forEach.call(document.querySelectorAll('#rtabs .tab'),function(b){b.onclick=function(){showPane(b.dataset.p)}});
+$('bounce').onchange=function(){W.bms=+this.value};
+$('scopetest').onclick=function(){window.__setScopeCh(['S1','L1','S2','L2'],2)};
 /* ---------- C projekt z disku (složka MPLAB X) ---------- */
 var PRJ={dir:null,all:[],roots:[],sel:'',sig:'',server:null,busy:false,name:''};
 var SKIP={build:1,dist:1,debug:1,nbproject:1,'.git':1,'.vscode':1,queuelogs:1,'_build':1,'.idea':1,node_modules:1,'$recycle.bin':1};
