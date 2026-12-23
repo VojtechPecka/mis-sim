@@ -6,13 +6,16 @@ osciloskop, servo a RTM terminál. Neoficiální pomůcka na zkoušení kódu, n
 ## Co to je
 Stránka, která se tváří jako deska s PIC32MK. Spustí tvůj C projekt z MPLAB X a ty vidíš, co by udělal na desce.
 
-## Jak to spustit (Windows)
+## Jak to spustit
+**Bez instalace (stačí Chrome nebo Edge):** otevři stránku simulátoru (odkaz od autora). Překladač C se při prvním překladu stáhne sám (asi 30 MB, jednou) a pak se pamatuje. Nic neinstaluješ.
+
+**Rychleji a bez internetu (volitelné, Windows):**
 1. Stáhni repozitář: na GitHubu **Code → Download ZIP** a ZIP rozbal.
 2. Ve složce dvakrát klikni na **`start.bat`**.
-3. Poprvé se nabídne instalace LLVM (překladač). Odpověz **A** a počkej. Je to zdarma a jen jednou.
-4. Otevře se prohlížeč se simulátorem. **Černé okno nezavírej**, běží v něm server. Až skončíš, zavři ho.
+3. Poprvé se nabídne instalace LLVM. Odpověz **A** a počkej. Je to zdarma a jen jednou.
+4. Otevře se prohlížeč. **Černé okno nezavírej**, běží v něm server.
 
-**Nikdy neotvírej `index.html` dvojklikem.** Vyskočí „Failed to fetch“, protože bez serveru se nic nepřeloží.
+**Nikdy neotvírej `index.html` dvojklikem.** Vyskočí „Failed to fetch“.
 
 ## Jak spustit svůj projekt
 1. Vpravo nahoře klikni na **Ovládání** a vyber složku s projekty (obvykle `C:\Users\<ty>\MPLABXProjects`).
@@ -31,6 +34,7 @@ Stránka, která se tváří jako deska s PIC32MK. Spustí tvůj C projekt z MPL
 | Hláška | Co s tím |
 |---|---|
 | Failed to fetch | Okno `start.bat` je zavřené, nebo jsi otevřel `index.html` dvojklikem. Spusť znovu `start.bat`. |
+| Nepodařilo se stáhnout překladač | Zkontroluj internet. Když ho blokuje školní síť, použij `start.bat`. |
 | Projekt volá funkci X(), kterou simulátor nemá | Simulátor tuhle funkci zatím neumí. Napiš její název. |
 | Nic se nezměnilo po aktualizaci | Stiskni **Ctrl+F5**. |
 
