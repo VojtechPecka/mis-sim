@@ -52,6 +52,7 @@ pre.bad{color:#ffb3ab}
 <button id="run" class="b">▶ Spustit</button><button id="reset" class="b">Reset desky</button>
 <select id="speed" title="Rychlost simulace"><option value="0.2">rychlost 0,2×</option><option value="1" selected>rychlost 1×</option><option value="5">rychlost 5×</option></select>
 <label class="sub" title="V režimu AUTO ovládají S4, S5, S7 a S8 simulátor kodéru"><input type="checkbox" id="auto"> režim AUTO</label></div></header>
+<div id="filewarn" hidden style="background:#5a2a1f;color:#ffd9d2;padding:10px 18px;border-bottom:1px solid #8a3d2c">Stránka je otevřená přímo ze souboru, takže se nenačtou hotové projekty ani překladač. Zavři ji a spusť <b>start.bat</b> (nebo <b>serve.py</b>), otevře se správná adresa http://localhost:8000/.</div>
 <div class="wrap">
 <div class="col">
  <div class="card"><h2>Deska</h2><svg id="board" viewBox="0 0 1000 640"></svg>
@@ -364,6 +365,7 @@ function setRunBtn(on){bRun.textContent=on?'■ Zastavit':'▶ Spustit';bRun.cla
 function stop(){W.running=false;setRunBtn(false)}
 function runNow(){W.running=true;W.t0=performance.now();setRunBtn(true)}
 function friendly(e){var m=String(e&&e.message||e);
+ if(/Failed to fetch|NetworkError|Load failed/i.test(m))return location.protocol==='file:'?'Stránka je otevřená přímo ze souboru, proto se nic nenačte. Zavři ji a spusť start.bat (nebo serve.py).':'Spojení se simulátorem se přerušilo: okno start.bat je nejspíš zavřené. Spusť start.bat znovu a obnov stránku (F5). Okno nech otevřené.';
  var f=/function="?([\w$]+)"?|"env" "([\w$]+)"/.exec(m);
  if(/LinkError|function import|Import #/.test(m)&&f)return 'Projekt volá funkci '+(f[1]||f[2])+'(), kterou simulátor zatím nemá. Napiš mi její název a doplním ji.';
  return m}
@@ -412,6 +414,7 @@ $('potsl').addEventListener('input',function(){setPot(+this.value+2048)});$('pot
  var sw=document.createElement('button');sw.textContent='S9 (stisk)';sw.className='b blue';sw.addEventListener('pointerdown',function(e){e.preventDefault();W.sw=true});['pointerup','pointerleave','pointercancel'].forEach(function(n){sw.addEventListener(n,function(){W.sw=false})});r.appendChild(sw)})();
 try{var sm=localStorage.getItem('mis-sim-mode');if(sm==='c')setMode('c')}catch(e){}
 requestAnimationFrame(frame);
+if(location.protocol==='file:')$('filewarn').hidden=false;
 /* ---------- C projekt z disku (složka MPLAB X) ---------- */
 var PRJ={dir:null,all:[],roots:[],sel:'',sig:'',server:null,busy:false,name:''};
 var SKIP={build:1,dist:1,debug:1,nbproject:1,'.git':1,'.vscode':1,queuelogs:1,'_build':1,'.idea':1,node_modules:1,'$recycle.bin':1};
@@ -464,6 +467,7 @@ if(supportsFSA)idbGet().then(function(h){if(h){$('reopen').hidden=false;$('reope
 /* překlad (lokální server) */
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
 window.__compileDisk=async function(){
+ if(location.protocol==='file:')throw new Error(friendly(new Error('Failed to fetch')));
  if(!PRJ.all.length)throw new Error('Nejdřív vyber složku projektu (tlačítko Vybrat složku).');
  if(!PRJ.server||!PRJ.server.ok)throw new Error(PRJ.server?PRJ.server.why:'Překladač není dostupný. Spusť simulátor přes start.bat nebo serve.py.');
  PRJ.busy=true;cst('Překládám…');
