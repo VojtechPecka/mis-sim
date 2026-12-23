@@ -352,9 +352,18 @@ P['Servo: kmitání 0 až 80 stupňů']='var t = 0, dir = 1, h = 1000;\nfunction
 P['Tlačítko bez filtru (ukázka zákmitů)']='// S1 bez filtru: každá hrana zákmitu přepne V1. Zapni zákmity pod deskou.\nvar last = false, v1 = false, n = 0;\n\nfunction configApplication() {}\n\nfunction runApplication() {\n  var s = getButtonS1();\n  if (s && !last) { v1 = !v1; n++; log("hrana " + n + " v čase " + millis() + " ms"); }\n  last = s;\n  setLedV1(v1);\n}\n';
 */
 var rtm={cells:{},series:[[],[],[]],rx:[],t0:0,dirty:true};
+function rtmClearCells(){rtm.cells={};rtm.maxc=0;$('rtmcells').innerHTML='';$('rtmcells').style.gridTemplateColumns=''}
 function rtmReset(){rtm.series=[[],[],[]];rtm.t0=W.us;rtm.dirty=true}
 function cstr(mem,p){var s='';while(mem[p])s+=String.fromCharCode(mem[p++]);return s}
-function rtmCell(id,t){rtm.cells[id]=t;var e=document.getElementById('cell'+id);if(!e){e=document.createElement('div');e.id='cell'+id;e.style.cssText='background:#0b0e11;border:1px solid #2e3742;border-radius:6px;padding:4px 8px;color:#9fd3b8';$('rtmcells').appendChild(e)}e.textContent=id+': '+t}
+function colNum(s){var n=0;for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n}
+function rtmCell(id,t){rtm.cells[id]=t;
+ var host=$('rtmcells'),e=document.getElementById('cell'+id);
+ if(!e){var m=/^(\d+)([A-Za-z]{1,2})$/.exec(id),rn=m?Math.min(+m[1],500):900,cn=m?colNum(m[2].toUpperCase()):1;
+  host.style.display='grid';host.style.gap='4px 6px';
+  e=document.createElement('div');e.id='cell'+id;
+  e.style.cssText='background:#0b0e11;border:1px solid #2e3742;border-radius:6px;padding:4px 8px;color:#9fd3b8;min-width:0;overflow-wrap:anywhere;grid-row:'+rn+';grid-column:'+cn;
+  host.appendChild(e);if(cn>(rtm.maxc||0)){rtm.maxc=cn;host.style.gridTemplateColumns='repeat('+cn+',minmax(0,1fr))'}}
+ e.textContent=id+': '+t;e.title=id+': '+t}
 function drawRtm(){
  var c=$('rtmg');if(!c.clientWidth||(!rtm.dirty&&!W.running))return;rtm.dirty=false;
  var x=c.getContext('2d'),K=fitCanvas(c),w=c.width,h=c.height,WIN=15e6,pl=44*K,pb=22*K,pt=8*K,pr=8*K;
@@ -455,7 +464,7 @@ function getBuf(){
  if(cur.kind==='ready')return fetch('wasm/'+cur.name+'.wasm').then(function(r){if(!r.ok)throw new Error('Soubor wasm/'+cur.name+'.wasm nenalezen');return r.arrayBuffer()});
  return window.__compileDisk()}
 function start(){
- if(mode==='c'){W.wasm=null;getBuf().then(startWasmBuf).then(function(hw){W.hw=hw;W.wasm=1;hw.init();runNow()}).catch(function(e){logErr(friendly(e));stop()});return}
+ if(mode==='c'){rtmClearCells();W.wasm=null;getBuf().then(startWasmBuf).then(function(hw){W.hw=hw;W.wasm=1;hw.init();runNow()}).catch(function(e){logErr(friendly(e));stop()});return}
  W.wasm=null;load();if(W.user)runNow()}
 window.__restart=function(){stop();resetWorld();$('log').textContent='';start()};
 bRun.onclick=function(){if(W.running)stop();else{resetWorld();$('log').textContent='';start()}};
