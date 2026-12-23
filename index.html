@@ -106,7 +106,7 @@ pre.bad{color:#ffb3ab}
    <div class="row"><span class="lbl">Zákmity S1 až S8</span><select id="bounce" title="Simulace zákmitů mechanických kontaktů"><option value="0">vypnuto</option><option value="2">2 ms</option><option value="5">5 ms</option><option value="10">10 ms</option><option value="20">20 ms</option></select><button id="scopetest" class="b sm" title="CH1 = tl. S1 (surový signál), CH2 = LED V1, CH3 = tl. S2, CH4 = LED V2, 2 ms/dílek">Osciloskop pro test filtru</button></div>
    -->
   </div></section>
- <section class="card servocard" id="servocard" hidden><h2>Servo</h2><div class="svbody"><svg id="servo" viewBox="96 0 344 330"></svg><div class="svsw"><span>Přepínač</span><button id="svsw1" class="b sm" title="Pracovní: servo se řídí PWM signálem">pracovní</button><button id="svsw2" class="b sm" title="Odkládací: servo najede do klidové polohy 80°, PWM se ignoruje">odkládací</button></div><div id="servoinfo" class="si"></div></div></section>
+ <section class="card servocard" id="servocard" hidden><h2>Servo</h2><div class="svbody"><svg id="servo" viewBox="100 0 336 412"></svg><div id="servoinfo" class="si"></div></div></section>
  <section class="card scopecard"><h2>Osciloskop (logické kanály, vzorek 50 µs)</h2>
   <div class="cvwrap"><canvas id="scope"></canvas></div>
   <div id="scopectl" class="row" style="margin-top:8px"></div></section>
@@ -271,10 +271,13 @@ for(var d=0;d<=80;d+=10){var rot=(60-d*110/80)*Math.PI/180;var long=d%20===0;
 var needle=el('g',{},S);el('polygon',{points:PX+','+(PY-9)+' '+(PX+118)+','+PY+' '+PX+','+(PY+9),fill:'#14181c'},needle);
 el('circle',{cx:PX,cy:PY,r:16,fill:'#14181c'},S);el('circle',{cx:PX,cy:PY,r:6,fill:'#6e7781'},S);
 function setNeedle(a){needle.setAttribute('transform','rotate('+(60-a*110/80)+' '+PX+' '+PY+')')}
-/* přepínač poloh: tlačítka pod servem (odkládací = servo najede na 80°, PWM se ignoruje) */
-var swB={pracovni:$('svsw1'),odkladaci:$('svsw2')};
-function setServoSw(m){W.servoSw=m;for(var k in swB)swB[k].classList.toggle('on',k===m)}
-swB.pracovni.addEventListener('click',function(){setServoSw('pracovni')});swB.odkladaci.addEventListener('click',function(){setServoSw('odkladaci')});setServoSw('pracovni');
+/* přepínač poloh (vodorovně pod servem): vlevo odkládací = servo na 80°, vpravo pracovní = řízeno PWM */
+el('rect',{x:158,y:334,width:220,height:48,rx:10,fill:'#2b2f35',stroke:'#555','stroke-width':1.5},S);
+el('text',{x:166,y:402,'text-anchor':'start',fill:'#93a0ad','font-size':15},S,'odkládací');
+el('text',{x:370,y:402,'text-anchor':'end',fill:'#93a0ad','font-size':15},S,'pracovní');
+var swKnob=el('rect',{x:166,y:342,width:96,height:32,rx:6,fill:'#d33',style:'cursor:pointer'},S);
+function setServoSw(m){W.servoSw=m;swKnob.setAttribute('x',m==='odkladaci'?166:274)}
+setServoSw('pracovni');swKnob.addEventListener('click',function(){setServoSw(W.servoSw==='pracovni'?'odkladaci':'pracovni')});
 var sinfo=$('servoinfo');
 /* ---------- osciloskop ---------- */
 var CAP=4000,NCH=4;var buf=[],head=0;for(var c=0;c<NCH;c++)buf.push(new Uint8Array(CAP));
