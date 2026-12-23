@@ -27,7 +27,7 @@ function Run-Native($exe, $arglist) {
 }
 function Get-Status {
   $c = Find-Clang
-  if (-not $c) { return @{ ok = $false; why = 'Nenašel jsem překladač clang.'; hint = "Nainstaluj zdarma LLVM: v okně příkazového řádku spusť  winget install LLVM.LLVM  a potom zavři a znovu spusť start.bat." } }
+  if (-not $c) { return @{ ok = $false; why = 'Nenašel jsem překladač clang.'; hint = 'Zavři okno start.bat a spusť ho znovu, nabídne ti instalaci překladače LLVM (zdarma). Ručně: winget install LLVM.LLVM' } }
   $dir = Split-Path -Parent $c
   if (-not ((Test-Path (Join-Path $dir 'wasm-ld.exe')) -or (Get-Command wasm-ld -ErrorAction SilentlyContinue))) { return @{ ok = $false; why = 'Clang je nainstalovaný, ale chybí wasm-ld.'; hint = 'Přeinstaluj LLVM z https://github.com/llvm/llvm-project/releases (balík LLVM-...-win64.exe).' } }
   $v = (Run-Native $c @('--version')).out -split "`n" | Select-Object -First 1
@@ -77,7 +77,18 @@ $l.Prefixes.Add("http://localhost:$port/")
 try { $l.Start() } catch { Write-Host "Nelze spustit server na portu $port (je obsazen?). $_"; Read-Host "Enter pro konec"; exit }
 Write-Host "Simulator bezi na http://localhost:$port/  (okno nech otevrene, zavreni = konec)"
 $st = Get-Status
-if ($st.ok) { Write-Host ('Prekladac: ' + $st.compiler) } else { Write-Host ('Prekladac: ' + $st.why + ' ' + $st.hint) }
+if (-not $st.ok -and -not (Find-Clang)) {
+  Write-Host ''
+  Write-Host 'Pro preklad vlastniho C kodu je potreba zdarma prekladac LLVM (asi 400 MB, instaluje se jednou).'
+  if (Get-Command winget -ErrorAction SilentlyContinue) {
+    $a = Read-Host 'Nainstalovat ho ted automaticky? (A = ano, N = ne)'
+    if ($a -match '^[AaYy]') {
+      & winget install -e --id LLVM.LLVM --accept-package-agreements --accept-source-agreements
+      $st = Get-Status
+    }
+  } else { Write-Host 'Stahni instalator z https://github.com/llvm/llvm-project/releases (soubor LLVM-...-win64.exe) a spust ho.' }
+}
+if ($st.ok) { Write-Host ('Prekladac: ' + $st.compiler) } else { Write-Host ('Prekladac zatim neni dostupny: ' + $st.why + ' Hotove ukazky a JavaScript funguji i tak.') }
 Start-Process "http://localhost:$port/"
 while ($l.IsListening) {
   $c = $l.GetContext()
