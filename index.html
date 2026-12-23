@@ -168,7 +168,7 @@ conn(14,110,62,64,'PWR');conn(14,196,70,74,'ICD3');conn(14,292,78,74,'USB');
 chip(130,130,170,150,'PIC32MK','1024MCF100');chip(350,130,190,150,'Měnič','FPGA');
 el('rect',{x:590,y:150,width:130,height:36,fill:'#222',rx:4},B);txt(655,173,'Můstek, snímače',13,'#93a0ad');
 /* konektor COM a kondenzátory */
-conn(800,16,170,52,'COM');
+conn(770,16,160,52,'COM');
 [0,1,2].forEach(function(k){el('rect',{x:905,y:110+k*72,width:60,height:58,rx:8,fill:'#b34747'},B);txt(935,144+k*72,'220 µ',14,'#fff')});
 /* LED */
 function ledShape(x,y,color,label,lblDy){
@@ -177,8 +177,8 @@ function ledShape(x,y,color,label,lblDy){
  c._glow=glow;c._on=color;c._off='#3a2a22';c.setAttribute('fill',c._off);return c}
 function setLedVis(c,on){c.setAttribute('fill',on?c._on:c._off);c._glow.setAttribute('opacity',on?0.55:0)}
 var ledEl=[],i2;
-for(i2=0;i2<12;i2++)ledEl[13+i2]=ledShape(250+i2*44,58,'#ff5a4e','V'+(13+i2),-22);
-txt(250,100,'V13 až V24 (bit 0 = V13)',13,'#7fc9a0','start');
+for(i2=0;i2<12;i2++)ledEl[13+i2]=ledShape(250+(11-i2)*44,58,'#ff5a4e','V'+(13+i2),-22);
+txt(250,100,'V24 až V13 (bit 0 = V13, vpravo)',13,'#7fc9a0','start');
 for(i2=0;i2<8;i2++)ledEl[1+i2]=ledShape(140+i2*76,392,'#ffd44e','V'+(1+i2),-24);
 /* tlačítka S1 až S8 */
 var btnEl=[];
