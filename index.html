@@ -203,9 +203,12 @@ function chip(x,y,w,h,t,t2){
  txt(x+w/2,y+h/2,t,18,'#e1e7ee',null,700);if(t2)txt(x+w/2,y+h/2+20,t2,13,'#93a0ad')}
 function conn(x,y,w,h,t){el('rect',{x:x,y:y,width:w,height:h,rx:5,fill:gMetal,stroke:'#6b7480','stroke-width':1.5},B);txt(x+w/2,y+h/2+5,t,14,'#1d2630',null,600)}
 /* levý okraj: napájení (šroubovací svorka), ICD3 (hřebínek), USB (kovový konektor) */
-el('rect',{x:14,y:110,width:62,height:64,rx:5,fill:'#2f6fb5',stroke:'#1d4a7c','stroke-width':1.5},B);
-[0,1].forEach(function(k){el('rect',{x:20+k*28,y:116,width:24,height:22,rx:3,fill:gMetal,stroke:'#6b7480'},B);el('line',{x1:25+k*28,y1:127,x2:39+k*28,y2:127,stroke:'#555','stroke-width':3},B)});
-txt(45,162,'PWR',13,'#fff',null,700);
+/* PWR: DC jack (válcová zdířka) */
+el('rect',{x:14,y:110,width:62,height:64,rx:5,fill:'#22262b',stroke:'#555','stroke-width':1.5},B);
+el('rect',{x:14,y:124,width:20,height:36,fill:'#33383e',stroke:'#555','stroke-width':1.5},B);
+el('circle',{cx:50,cy:136,r:17,fill:'#14171b',stroke:'#6b7480','stroke-width':2},B);
+el('circle',{cx:50,cy:136,r:6,fill:'#aab2bb'},B);el('circle',{cx:50,cy:136,r:2.4,fill:'#14171b'},B);
+txt(45,166,'PWR',12,'#cfd6dd',null,700);
 el('rect',{x:14,y:196,width:70,height:74,rx:4,fill:gBlack,stroke:'#555','stroke-width':1.5},B);
 for(var r2=0;r2<2;r2++)for(var c2=0;c2<3;c2++){el('rect',{x:24+c2*19,y:206+r2*19,width:11,height:11,fill:'#0b0d10'},B);el('rect',{x:27+c2*19,y:209+r2*19,width:5,height:5,fill:gGold},B)}
 txt(49,262,'ICD3',13,'#cfd6dd',null,700);
