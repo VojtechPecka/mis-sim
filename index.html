@@ -188,22 +188,20 @@ txt(500,BH-18,'K13114-DEP32-v1 (virtuální kopie)',13,'#7fc9a0');
 /* kosmetika: přechody barev a jemné cesty na desce (jen vzhled) */
 var DF=el('defs',{},B);
 function grad(id,stops,x2,y2){var g=el('linearGradient',{id:id,x1:0,y1:0,x2:x2||0,y2:y2||1},DF);stops.forEach(function(s){el('stop',{offset:s[0],'stop-color':s[1]},g)});return 'url(#'+id+')'}
-var gMetal=grad('gMetal',[[0,'#dfe4ea'],[.5,'#aab2bb'],[1,'#7d8791']]);
-var gChip=grad('gChip',[[0,'#242932'],[1,'#101317']]);
-var gBlack=grad('gBlack',[[0,'#3a3f46'],[1,'#1a1d21']]);
-var gCap=grad('gCap',[[0,'#7a2323'],[.35,'#d86a6a'],[.6,'#b34747'],[1,'#6a1f1f']],1,0);
-var gGold=grad('gGold',[[0,'#f3dc86'],[1,'#b8932e']]);
+var gMetal='#aab2bb';
+var gChip='#15181c';
+var gBlack='#22262b';
+var gCap='#b34747';
+var gGold='#d4af37';
 [[60,300,60,520],[100,420,100,540],[640,230,640,420],[720,230,860,230],[860,230,860,300],[610,330,610,540]].forEach(function(p){el('line',{x1:p[0],y1:p[1],x2:p[2],y2:p[3],stroke:'#23674a','stroke-width':3,'stroke-linecap':'round',opacity:.55,'pointer-events':'none'},B)});
 [[80,450],[90,520],[630,400],[870,310],[600,520],[740,540],[420,330],[260,330]].forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:4,fill:'#2f8a5e','pointer-events':'none'},B);el('circle',{cx:p[0],cy:p[1],r:1.6,fill:'#1c5a3b','pointer-events':'none'},B)});
 function chip(x,y,w,h,t,t2){
  var n=Math.floor((w-24)/18);
  for(var k=0;k<n;k++){var px=x+14+k*(w-28)/(n-1);[[y-9,9],[y+h,9]].forEach(function(r){el('rect',{x:px-2.5,y:r[0],width:5,height:r[1],fill:gMetal,stroke:'#6b7480','stroke-width':.6},B)})}
- el('rect',{x:x+3,y:y+4,width:w,height:h,rx:5,fill:'#000',opacity:.28,'pointer-events':'none'},B);
- el('rect',{x:x,y:y,width:w,height:h,rx:5,fill:gChip,stroke:'#5a636e','stroke-width':1.5},B);
- el('rect',{x:x+4,y:y+4,width:w-8,height:h-8,rx:3,fill:'none',stroke:'#2c323a','stroke-width':1},B);
+  el('rect',{x:x,y:y,width:w,height:h,rx:5,fill:gChip,stroke:'#5a636e','stroke-width':1.5},B);
  el('circle',{cx:x+14,cy:y+14,r:4,fill:'#0b0d10',stroke:'#4a525c','stroke-width':1},B);
  txt(x+w/2,y+h/2,t,18,'#e1e7ee',null,700);if(t2)txt(x+w/2,y+h/2+20,t2,13,'#93a0ad')}
-function conn(x,y,w,h,t){el('rect',{x:x+2,y:y+3,width:w,height:h,rx:5,fill:'#000',opacity:.28,'pointer-events':'none'},B);el('rect',{x:x,y:y,width:w,height:h,rx:5,fill:gMetal,stroke:'#6b7480','stroke-width':1.5},B);txt(x+w/2,y+h/2+5,t,14,'#1d2630',null,600)}
+function conn(x,y,w,h,t){el('rect',{x:x,y:y,width:w,height:h,rx:5,fill:gMetal,stroke:'#6b7480','stroke-width':1.5},B);txt(x+w/2,y+h/2+5,t,14,'#1d2630',null,600)}
 /* levý okraj: napájení (šroubovací svorka), ICD3 (hřebínek), USB (kovový konektor) */
 el('rect',{x:14,y:110,width:62,height:64,rx:5,fill:'#2f6fb5',stroke:'#1d4a7c','stroke-width':1.5},B);
 [0,1].forEach(function(k){el('rect',{x:20+k*28,y:116,width:24,height:22,rx:3,fill:gMetal,stroke:'#6b7480'},B);el('line',{x1:25+k*28,y1:127,x2:39+k*28,y2:127,stroke:'#555','stroke-width':3},B)});
@@ -220,7 +218,7 @@ el('rect',{x:590,y:150,width:130,height:36,fill:gBlack,rx:4,stroke:'#555'},B);fo
 /* COM (D-sub 9) a kondenzátory */
 el('path',{d:'M772 18 H928 L918 66 H782 Z',fill:gMetal,stroke:'#6b7480','stroke-width':1.5},B);el('path',{d:'M786 26 H914 L908 58 H792 Z',fill:'#14171b'},B);
 for(var d1=0;d1<5;d1++)el('circle',{cx:806+d1*22,cy:37,r:3.4,fill:gGold},B);for(var d2=0;d2<4;d2++)el('circle',{cx:817+d2*22,cy:48,r:3.4,fill:gGold},B);txt(850,84,'COM',13,'#cfe9d9',null,700);
-[0,1,2].forEach(function(k){var cy=139+k*72;el('rect',{x:907,y:cy-27,width:60,height:60,rx:30,fill:'#000',opacity:.28,'pointer-events':'none'},B);el('rect',{x:905,y:cy-30,width:60,height:60,rx:30,fill:gCap,stroke:'#5a1a1a','stroke-width':1.5},B);el('path',{d:'M905 '+(cy-6)+' A30 30 0 0 0 905 '+(cy+6)+' Z',fill:'#e8e8e8',opacity:.85},B);el('circle',{cx:935,cy:cy,r:21,fill:'none',stroke:'#e6a3a3','stroke-width':1.2,opacity:.7},B);txt(937,cy+5,'220 µ',13,'#fff',null,700)});
+[0,1,2].forEach(function(k){var cy=139+k*72;el('rect',{x:905,y:cy-30,width:60,height:60,rx:30,fill:gCap,stroke:'#5a1a1a','stroke-width':1.5},B);el('path',{d:'M905 '+(cy-6)+' A30 30 0 0 0 905 '+(cy+6)+' Z',fill:'#e8e8e8',opacity:.85},B);txt(937,cy+5,'220 µ',13,'#fff',null,700)});
 /* LED */
 function ledShape(x,y,color,label,lblDy){
  var g=el('g',{},B);var glow=el('circle',{cx:x,cy:y,r:19,fill:color,opacity:0},g);
