@@ -1,6 +1,6 @@
 # Virtuální deska MIS (PIC32MK)
 
-Studentský simulátor desky z předmětu B1B14MIS: LED V1 až V24, tlačítka S1 až S8, potenciometr, kvadraturní enkodér,
+Studentský simulátor desky z předmětu **B1B14MIS – Mikroprocesory pro výkonové systémy** (ČVUT, Fakulta elektrotechnická): LED V1 až V24, tlačítka S1 až S8, potenciometr, kvadraturní enkodér,
 osciloskop, servo a RTM terminál. Neoficiální pomůcka na zkoušení kódu, nenahrazuje test na skutečné desce.
 
 ## Co to je
@@ -52,3 +52,9 @@ Stránka, která se tváří jako deska s PIC32MK. Spustí tvůj C projekt z MPL
 - Složka `yowasp/` je překladač clang pro WebAssembly (projekt YoWASP, licence ISC). Stránka ho bere z internetu a když se to nepovede, z této složky.
 - Složka `wasm/` jsou hotové přeložené ukázky.
 - Hesla ani tokeny nikam nepiš.
+
+## Autor a poděkování
+- **Autor:** Vojtěch Pecka, student ČVUT FEL, předmět B1B14MIS (Mikroprocesory pro výkonové systémy).
+- Vzniklo s pomocí AI asistenta Claude (Anthropic).
+- Neoficiální studentský projekt: není součástí výuky a nevytvořila ho ani neschválila škola ani katedra. Deska K13114-DEP32 a knihovna platformMIS patří jejich autorům.
+- Překladač C v prohlížeči: [YoWASP](https://yowasp.org/) (clang/LLVM), licence ISC.
