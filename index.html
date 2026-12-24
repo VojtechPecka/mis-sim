@@ -377,8 +377,8 @@ P['Servo: kmitání 0 až 80 stupňů']='var t = 0, dir = 1, h = 1000;\nfunction
 /* ukázka pro test zákmitů (vypnuto)
 P['Tlačítko bez filtru (ukázka zákmitů)']='// S1 bez filtru: každá hrana zákmitu přepne V1. Zapni zákmity pod deskou.\nvar last = false, v1 = false, n = 0;\n\nfunction configApplication() {}\n\nfunction runApplication() {\n  var s = getButtonS1();\n  if (s && !last) { v1 = !v1; n++; log("hrana " + n + " v čase " + millis() + " ms"); }\n  last = s;\n  setLedV1(v1);\n}\n';
 */
-var rtm={cells:{},series:[[],[],[]],rx:[],t0:0,dirty:true};
-function rtmClearCells(){rtm.cells={};rtm.maxc=0;$('rtmcells').innerHTML='';$('rtmcells').style.gridTemplateColumns=''}
+var rtm={cells:{},series:[[],[],[]],rx:[],t0:0,dirty:true,warned:{}};
+function rtmClearCells(){rtm.cells={};rtm.warned={};rtm.maxc=0;$('rtmcells').innerHTML='';$('rtmcells').style.gridTemplateColumns=''}
 function rtmReset(){rtm.series=[[],[],[]];rtm.t0=W.us;rtm.dirty=true}
 function cstr(mem,p){var s='';while(mem[p])s+=String.fromCharCode(mem[p++]);return s}
 function colNum(s){var n=0;for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n}
@@ -430,7 +430,7 @@ function makeHw(inst){
   hw_msg:function(kind,a,b){var m=new Uint8Array(ex.memory.buffer);
    if(kind===1){var len=m[a]&0x3F;var vals=[];for(var i=1;i+1<len;i+=2){var s=m[a+i]|(m[a+i+1]<<8);if(s>32767)s-=65536;vals.push(s)}
      vals.slice(0,3).forEach(function(v,k){var s=rtm.series[k];s.push([W.us-rtm.t0,v]);if(s.length>400)s.shift()});rtm.dirty=true;return 1}
-   if(kind===3){rtmCell(cstr(m,a),cstr(m,b));return 1}
+   if(kind===3){var cid=cstr(m,a);if(!/^\d+[A-Za-z]{1,2}$/.test(cid)&&!rtm.warned[cid]){rtm.warned[cid]=1;API.log('[RTM] Pozor: ID buňky "'+cid+'" nemá tvar řádek+sloupec. Správně je např. "1A" (číslo řádku, pak písmeno sloupce), ne "A1". Buňka se zobrazí dole jako nouzová.')}rtmCell(cid,cstr(m,b));return 1}
    if(kind===4){API.log('[terminál] '+cstr(m,a));return 1}
    if(kind===5){API.log(cstr(m,a));return 1}
    if(kind===2){if(!rtm.rx.length)return 0;var msg=rtm.rx.shift();for(var i2=0;i2<msg.length;i2++)m[a+i2]=msg[i2];return 1}
