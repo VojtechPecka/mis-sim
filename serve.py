@@ -47,7 +47,7 @@ def compile_project(req):
         if not srcs:
             return {"ok": False, "log": "V projektu není žádný soubor .c, který by šel přeložit."}
         out = os.path.join(tmp, "out.wasm")
-        cmd = [c, "--target=wasm32", "-O2", "-ffreestanding", "-fno-builtin", "-nostdlib", "-w",
+        cmd = [c, "--target=wasm32", "-O2", "-ffreestanding", "-fno-builtin", "-nostdlib", "-w", "-include", "stdbool.h", "-include", "stdint.h",
                "-I" + os.path.join(ROOT, "rt", "include")] + ["-I" + d for d in sorted(incs)] + \
               ["-Wl,--no-entry", "-Wl,--export-all", "-Wl,--allow-undefined", "-Wl,-z,stack-size=65536", "-Wl,--initial-memory=1048576",
                "-o", out] + sorted(glob.glob(os.path.join(ROOT, "rt", "*.c"))) + srcs

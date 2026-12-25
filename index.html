@@ -115,7 +115,8 @@ pre.bad{color:#ffb3ab}
   <div class="pane" id="prtm">
    <div id="rtmcells"></div>
    <div class="cvwrap" style="margin-top:8px"><canvas id="rtmg"></canvas></div>
-   <div class="row" style="margin-top:8px"><span class="lbl" style="min-width:0">CMD</span><input id="rc" type="number" value="1" style="width:70px"><span class="lbl" style="min-width:0">P1</span><input id="rp1" type="number" value="0" style="width:78px"><span class="lbl" style="min-width:0">P2</span><input id="rp2" type="number" value="0" style="width:78px"><button id="rsend" class="b">Poslat příkaz</button></div>
+   <div class="row" style="margin-top:8px"><select id="rmode" title="Režim příkazů v RTM: celá čísla (int16, zpráva 7 bajtů) nebo desetinná (float, zpráva 13 bajtů)"><option value="int">Int</option><option value="float">Float</option></select><span class="lbl" style="min-width:0">CMD</span><input id="rc" type="number" value="1" style="width:70px"><span class="lbl" style="min-width:0">P1</span><input id="rp1" type="number" value="0" style="width:78px"><span class="lbl" style="min-width:0">P2</span><input id="rp2" type="number" value="0" style="width:78px"><button id="rsend" class="b">Poslat příkaz</button></div>
+   <div class="row" style="margin-top:6px"><span class="lbl" style="min-width:0">Text</span><input id="rtxt" type="text" maxlength="38" placeholder="textový terminál, např. ledv4on" style="flex:1;min-width:0"><button id="rtxs" class="b">Poslat text</button></div>
    <p class="hint">Funguje u C projektů, které volají messenger (PWM, PLC, DEK, RTM). CMD zadej číslem a odešli. Kódování zpráv je v simulátoru odhad.</p></div>
   <div class="pane" id="pprog" hidden>
    <div class="tabs"><button class="tab on" id="tabjs">JavaScript</button><button class="tab" id="tabc">C projekt</button></div>
@@ -378,7 +379,7 @@ P['Servo: kmitání 0 až 80 stupňů']='var t = 0, dir = 1, h = 1000;\nfunction
 /* ukázka pro test zákmitů (vypnuto)
 P['Tlačítko bez filtru (ukázka zákmitů)']='// S1 bez filtru: každá hrana zákmitu přepne V1. Zapni zákmity pod deskou.\nvar last = false, v1 = false, n = 0;\n\nfunction configApplication() {}\n\nfunction runApplication() {\n  var s = getButtonS1();\n  if (s && !last) { v1 = !v1; n++; log("hrana " + n + " v čase " + millis() + " ms"); }\n  last = s;\n  setLedV1(v1);\n}\n';
 */
-var rtm={cells:{},series:[[],[],[]],rx:[],t0:0,dirty:true,warned:{}};
+var rtm={mode:'int',cells:{},series:[[],[],[]],rx:[],t0:0,dirty:true,warned:{}};
 function rtmClearCells(){rtm.cells={};rtm.warned={};rtm.maxc=0;$('rtmcells').innerHTML='';$('rtmcells').style.gridTemplateColumns=''}
 function rtmReset(){rtm.series=[[],[],[]];rtm.t0=W.us;rtm.dirty=true}
 function cstr(mem,p){var s='';while(mem[p])s+=String.fromCharCode(mem[p++]);return s}
@@ -429,7 +430,7 @@ function makeHw(inst){
    else if(id===310&&!W.auto)W.sim.on=v;else if(id===311&&!W.auto)W.sim.dir=v?1:-1;else if(id===312&&!W.auto)W.sim.up=v;else if(id===313&&!W.auto)W.sim.down=v;
    else if(id===330)W.convOn=!!v},
   hw_msg:function(kind,a,b){var m=new Uint8Array(ex.memory.buffer);
-   if(kind===1){var len=m[a]&0x3F;var vals=[];for(var i=1;i+1<len;i+=2){var s=m[a+i]|(m[a+i+1]<<8);if(s>32767)s-=65536;vals.push(s)}
+   if(kind===1){var len=m[a]&0x3F;var vals=[];if(rtm.mode==='float'){var dvf=new DataView(m.buffer,a,Math.max(len,1));for(var i=1;i+3<len;i+=4)vals.push(dvf.getFloat32(i,true))}else for(var i=1;i+1<len;i+=2){var s=m[a+i]|(m[a+i+1]<<8);if(s>32767)s-=65536;vals.push(s)}
      vals.slice(0,3).forEach(function(v,k){var s=rtm.series[k];s.push([W.us-rtm.t0,v]);if(s.length>400)s.shift()});rtm.dirty=true;return 1}
    if(kind===3){var cid=cstr(m,a);if(!/^\d+[A-Za-z]{1,2}$/.test(cid)&&!rtm.warned[cid]){rtm.warned[cid]=1;API.log('[RTM] Pozor: ID buňky "'+cid+'" nemá tvar řádek+sloupec. Správně je např. "1A" (číslo řádku, pak písmeno sloupce), ne "A1". Buňka se zobrazí dole jako nouzová.')}rtmCell(cid,cstr(m,b));return 1}
    if(kind===4){API.log('[terminál] '+cstr(m,a));return 1}
@@ -515,8 +516,14 @@ var rs=$('readysel');PROJ.forEach(function(p){var o=document.createElement('opti
 function csrc(){var disk=$('srcdisk').checked;cur=disk?{kind:'disk'}:{kind:'ready',name:rs.value};$('diskbox').hidden=!disk;$('readybox').hidden=disk;stop();resetWorld()}
 $('srcdisk').onchange=csrc;$('srcready').onchange=csrc;rs.onchange=csrc;
 /* zprávy RTM */
-$('rsend').onclick=function(){rtmReset();var c=+$('rc').value|0,p1=+$('rp1').value|0,p2=+$('rp2').value|0;function b(v){return [v&255,(v>>8)&255]}
+$('rmode').onchange=function(){rtm.mode=this.value;rtmReset()};
+$('rsend').onclick=function(){rtmReset();
+ if(rtm.mode==='float'){var dv=new DataView(new ArrayBuffer(12));dv.setFloat32(0,+$('rc').value||0,true);dv.setFloat32(4,+$('rp1').value||0,true);dv.setFloat32(8,+$('rp2').value||0,true);rtm.rx.push([13].concat(Array.prototype.slice.call(new Uint8Array(dv.buffer))));return}
+ var c=+$('rc').value|0,p1=+$('rp1').value|0,p2=+$('rp2').value|0;function b(v){return [v&255,(v>>8)&255]}
  rtm.rx.push([7].concat(b(c),b(p1),b(p2)))};
+/* textový terminál: zpráva typu 0x40, délka = počet znaků + 1, znaky od indexu 1 */
+function sendTxt(){var t=$('rtxt').value;if(!t)return;var a=[0x40|((t.length+1)&0x3F)];for(var i=0;i<t.length;i++)a.push(t.charCodeAt(i)&255);rtm.rx.push(a);API.log('[terminál] > '+t);$('rtxt').value=''}
+$('rtxs').onclick=sendTxt;$('rtxt').addEventListener('keydown',function(e){if(e.key==='Enter')sendTxt()});
 /* potenciometr a enkodér pod deskou */
 $('potsl').addEventListener('input',function(){setPot(+this.value+2048)});
 $('potnum').addEventListener('input',function(){var v=parseInt(this.value,10);if(!isNaN(v))setPot(Math.max(-2048,Math.min(2047,v))+2048)});
@@ -564,7 +571,7 @@ async function ccCompile(files,onStatus){
   var base=f.path.split('/').pop();
   if(/\.c$/i.test(base)&&!SKIP_MAIN[base]&&!/\bint\s+main\s*\(/.test(f.text))srcs.push(p)});
  if(srcs.length<=nrt)return {ok:false,log:'V projektu není žádný soubor .c, který by šel přeložit.'};
- var args=['clang','--target=wasm32','-O2','-ffreestanding','-fno-builtin','-nostdlib','-w']
+ var args=['clang','--target=wasm32','-O2','-ffreestanding','-fno-builtin','-nostdlib','-w','-include','stdbool.h','-include','stdint.h']
   .concat(Object.keys(incs).map(function(d){return '-I'+d}),
   ['-Wl,--no-entry','-Wl,--export-all','-Wl,--allow-undefined','-Wl,-z,stack-size=65536','-Wl,--initial-memory=1048576','-o','out.wasm'],srcs);
  var errs=[];
