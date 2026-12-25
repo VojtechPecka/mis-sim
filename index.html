@@ -77,6 +77,7 @@ pre.bad{color:#ffb3ab}
 .servocard{display:flex;flex-direction:column;min-width:0;min-height:0}
 .servocard[hidden]{display:none}
 .svbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+details.adv{margin-top:8px;border:1px solid var(--bd,#2e3742);border-radius:8px;background:#161b21}details.adv>summary{cursor:pointer;padding:6px 10px;font-size:.85rem;color:#cfd6dd;list-style:none}details.adv>summary::-webkit-details-marker{display:none}details.adv>summary::before{content:'▸ ';color:#7e8c99}details.adv[open]>summary::before{content:'▾ '}details.adv>div{padding:0 10px 8px}details.adv .row{margin-top:4px!important}details.adv .row{flex-wrap:wrap}
 .svsw{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:.78rem;color:var(--mu)}.svsw .b.on{background:var(--ac2);border-color:var(--ac);color:#04130d;font-weight:700}
 .svbody svg{flex:0 1 auto;min-height:0;width:100%;height:auto}.svbody .si{margin-top:10px}
 #svtoggle.on{background:var(--ac2);color:#04130d;border-color:var(--ac)}
@@ -116,7 +117,7 @@ pre.bad{color:#ffb3ab}
    <div id="rtmcells"></div>
    <div class="cvwrap" style="margin-top:8px"><canvas id="rtmg"></canvas></div>
    <div class="row" style="margin-top:8px"><span class="lbl" style="min-width:0">CMD</span><input id="rc" type="number" value="1" style="width:70px"><span class="lbl" style="min-width:0">P1</span><input id="rp1" type="number" value="0" style="width:78px"><span class="lbl" style="min-width:0">P2</span><input id="rp2" type="number" value="0" style="width:78px"><button id="rsend" class="b">Poslat příkaz</button></div>
-   <details class="help" id="radv" hidden style="margin-top:6px"><summary>Pokročilé: Float, textový terminál</summary><div><div class="row" id="rmoderow" style="margin-top:6px"><span class="lbl" style="min-width:0">Režim</span><select id="rmode" title="Režim příkazů v RTM: celá čísla (int16, zpráva 7 bajtů) nebo desetinná (float, zpráva 13 bajtů)"><option value="int">Int</option><option value="float">Float</option></select><span class="lbl" style="min-width:0">Int = celá čísla (úlohy z předmětu), Float = desetinná (ukázka cvičících)</span></div>
+   <details class="adv" id="radv" hidden><summary>Pokročilé: Float, textový terminál</summary><div><div class="row" id="rmoderow" style="margin-top:6px"><span class="lbl" style="min-width:0" title="Int = celá čísla (úlohy z předmětu), Float = desetinná čísla (ukázka cvičících)">Režim příkazů</span><select id="rmode" title="Režim příkazů v RTM: celá čísla (int16, zpráva 7 bajtů) nebo desetinná (float, zpráva 13 bajtů)"><option value="int">Int</option><option value="float">Float</option></select></div>
    <div class="row" id="rtxtrow" style="margin-top:6px"><span class="lbl" style="min-width:0">Text</span><input id="rtxt" type="text" maxlength="38" placeholder="textový terminál, např. ledv4on" style="flex:1;min-width:0"><button id="rtxs" class="b">Poslat text</button></div></div></details>
    <p class="hint">Funguje u C projektů, které volají messenger (PWM, PLC, DEK, RTM). CMD zadej číslem a odešli. Kódování zpráv je v simulátoru odhad.</p></div>
   <div class="pane" id="pprog" hidden>
