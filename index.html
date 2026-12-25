@@ -257,7 +257,8 @@ el('line',{x1:encC.x,y1:encC.y-20,x2:encC.x,y2:encC.y-50,stroke:'#fff','stroke-w
 var encCap=el('circle',{cx:encC.x,cy:encC.y,r:19,fill:'#1c4f9f',stroke:'#fff','stroke-width':2,style:'cursor:pointer'},encG);
 txt(encC.x,encC.y+5,'S9',14,'#fff',null,700,encG);
 txt(encC.x,encC.y+98,'Kvadraturní kodér',15);
-var cledEl={};[['HL','HH'],['A','A'],['B','B'],['LL','LL']].forEach(function(p,k){cledEl[p[0]]=ledShape(encC.x+(k-1.5)*38,430,'#5ee08a',p[1],-22)});
+/* LED kodéru: název (HH, A, B, LL) a číslo diody. V10 = A a V11 = B jsou ze zadání FLT, V9 = dolní mez a V12 = horní mez ze zadání PWM/PLC */
+var cledEl={};[['HL','HH','V12'],['A','A','V10'],['B','B','V11'],['LL','LL','V9']].forEach(function(p,k){var lx=encC.x+(k-1.5)*38;cledEl[p[0]]=ledShape(lx,436,'#5ee08a',p[1],-22);txt(lx,436-40,p[2],12,'#7e8c99')});
 /* testovací piny */
 el('rect',{x:100,y:560,width:230,height:32,fill:gBlack,rx:4,stroke:'#555'},B);for(i2=0;i2<8;i2++){el('rect',{x:110+i2*27,y:565,width:16,height:22,rx:2,fill:'#0b0d10'},B);el('rect',{x:114+i2*27,y:569,width:8,height:14,rx:1,fill:gGold},B)}
 txt(344,581,'testovací piny (IRCA)',13,'#7fc9a0','start');
