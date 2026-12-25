@@ -572,16 +572,18 @@ $('svtoggle').onclick=function(){setServoPanel($('servocard').hidden)};
 try{if(localStorage.getItem('mis-sim-servo')==='1')setServoPanel(true)}catch(e){}
 
 (function(){var sp=$('split'),app=document.querySelector('.app'),bc=document.querySelector('.boardcard');if(!sp)return;
-function maxW(){return Math.max(480,Math.round((innerHeight-200)*1.5625))}
+function maxW(){var sv=app.classList.contains('sv'),byH=Math.round((innerHeight-200)*1.5625),byW=app.clientWidth-24-(sv?770:470);return Math.max(300,Math.min(byH,byW))}
 function setW(w){if(w==null){app.style.removeProperty('--bw');app.style.removeProperty('--rw');return}
-w=Math.max(480,Math.min(maxW(),w));app.style.setProperty('--bw',w+'px');app.style.setProperty('--rw','1fr');if(window.__refit)window.__refit()}
+w=Math.max(Math.min(480,maxW()),Math.min(maxW(),w));app.style.setProperty('--bw',w+'px');app.style.setProperty('--rw','1fr')}
+function reclamp(){var c=parseInt(app.style.getPropertyValue('--bw'),10);if(c>maxW())setW(maxW())}
+window.__refit=reclamp;
 try{var s=parseInt(localStorage.getItem('mis-sim-bw'),10);if(s>0)setW(s)}catch(e){}
 sp.onpointerdown=function(e){e.preventDefault();sp.setPointerCapture(e.pointerId);sp.classList.add('on')};
 sp.onpointermove=function(e){if(!sp.classList.contains('on'))return;setW(e.clientX-bc.getBoundingClientRect().left)};
 function end(){if(!sp.classList.contains('on'))return;sp.classList.remove('on');try{localStorage.setItem('mis-sim-bw',String(Math.round(bc.getBoundingClientRect().width)))}catch(e){}}
 sp.onpointerup=end;sp.onpointercancel=end;
-sp.ondblclick=function(){setW(null);try{localStorage.removeItem('mis-sim-bw')}catch(e){}if(window.__refit)window.__refit()};
-addEventListener('resize',function(){var c=parseInt(app.style.getPropertyValue('--bw'),10);if(c>maxW())setW(maxW())});
+sp.ondblclick=function(){setW(null);try{localStorage.removeItem('mis-sim-bw')}catch(e){}};
+addEventListener('resize',reclamp);
 })();
 
 try{var ro=new ResizeObserver(function(){rtm.dirty=true});ro.observe($('rtmg'));ro.observe($('scope'))}catch(e){}
