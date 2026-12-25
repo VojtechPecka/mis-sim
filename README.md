@@ -42,6 +42,9 @@ Stránka, která se tváří jako deska s PIC32MK. Spustí tvůj C projekt z MPL
 | Projekt volá funkci X(), kterou simulátor nemá | Simulátor tuhle funkci zatím neumí. Napiš její název. |
 | Nic se nezměnilo po aktualizaci | Stiskni **Ctrl+F5**. |
 
+## Offline provoz (volitelné, Windows)
+Hlavní způsob je adresa výše. Kdo chce simulátor bez internetu: stáhni repozitář (**Code → Download ZIP**), rozbal ho a spusť **`start.bat`**. Spustí lokální server a projekty překládá nainstalovaným clangem (LLVM). Při prvním spuštění se nabídne jeho instalace, na tu je potřeba internet jednou. Černé okno nezavírej, běží v něm server. Tahle cesta není na Windows důkladně ověřená, lokální server (`serve.py`) jsem testoval na Linuxu.
+
 ## Poznámky
 - Složka `yowasp/` je překladač clang pro WebAssembly (projekt YoWASP, licence ISC). Stránka ho bere z internetu a když se to nepovede, z této složky.
 - Složka `wasm/` jsou hotové přeložené ukázky.
