@@ -106,7 +106,7 @@ details.adv{margin-top:8px;border:1px solid var(--bd,#2e3742);border-radius:8px;
 <button id="svtoggle" class="b" title="Zobrazit servo vedle desky">Servo</button>
 <label class="sub" title="V režimu AUTO ovládají S4, S5, S7 a S8 simulátor kodéru"><input type="checkbox" id="auto"> AUTO</label>
 <details class="help"><summary>Ovládání</summary><div><p><b>Potenciometr</b> (červený): táhni myší nahoru a dolů, se Shiftem jemně, nebo kolečkem myši. Přesně ho nastavíš posuvníkem pod deskou.</p><p><b>Enkodér</b> (modrý): táhni doleva a doprava, nebo klikej na tlačítka pod deskou. 1 krok = 4 hrany A/B. Střed knoflíku je tlačítko S9.</p><p><b>Tlačítka</b> S1 až S8: klik myší nebo klávesy 1 až 8. Enkodér jde i šipkami vlevo a vpravo.</p><p>Program v JavaScriptu používá funkce jako v platformMIS (setLedV3, getButtonS1, …). configApplication se volá jednou, runApplication každou 1 ms. Navíc je k dispozici log(…), millis() a setServoPwm(µs, perioda µs).</p></div></details></div></header>
-<div id="filewarn" hidden style="background:#5a2a1f;color:#ffd9d2;padding:8px 18px;border-bottom:1px solid #8a3d2c">Stránka je otevřená přímo ze souboru, takže se nenačtou hotové projekty ani překladač. Zavři ji a spusť <b>start.bat</b> (nebo <b>serve.py</b>), otevře se správná adresa http://localhost:8000/.</div>
+<div id="filewarn" hidden style="background:#5a2a1f;color:#ffd9d2;padding:8px 18px;border-bottom:1px solid #8a3d2c">Stránka je otevřená přímo ze souboru, takže se nenačtou hotové projekty ani překladač. Otevři simulátor na adrese <b>https://vojtechpecka.github.io/mis-sim/</b>.</div>
 <div class="app">
  <section class="card boardcard"><div id="split" title="Táhni pro změnu šířky desky, dvojklik vrátí původní"></div><svg id="board" viewBox="0 0 1000 640"></svg>
   <div class="ctrl">
@@ -495,7 +495,7 @@ function setRunBtn(on){bRun.textContent=on?'■ Zastavit':'▶ Spustit';bRun.cla
 function stop(){W.running=false;setRunBtn(false)}
 function runNow(){W.running=true;W.t0=performance.now();setRunBtn(true)}
 function friendly(e){var m=String(e&&e.message||e);
- if(/Failed to fetch|NetworkError|Load failed/i.test(m))return location.protocol==='file:'?'Stránka je otevřená přímo ze souboru, proto se nic nenačte. Zavři ji a spusť start.bat (nebo serve.py).':'Spojení se simulátorem se přerušilo: okno start.bat je nejspíš zavřené. Spusť start.bat znovu a obnov stránku (F5). Okno nech otevřené.';
+ if(/Failed to fetch|NetworkError|Load failed/i.test(m))return location.protocol==='file:'?'Stránka je otevřená přímo ze souboru, proto se nic nenačte. Otevři ji na adrese https://vojtechpecka.github.io/mis-sim/':'Spojení se přerušilo. Zkontroluj internet a obnov stránku (F5).';
  var f=/function="?([\w$]+)"?|"env" "([\w$]+)"/.exec(m);
  if(/LinkError|function import|Import #/.test(m)&&f&&/^(configApplication|runApplication)$/.test(f[1]||f[2]))return 'Projekt nemá funkci '+(f[1]||f[2])+'(). Simulátor nevolá main(): jednou zavolá configApplication() a pak každou 1 ms runApplication() (jako platformMainMK.c). Doplň je do projektu.';
  if(/LinkError|function import|Import #/.test(m)&&f)return 'Projekt volá funkci '+(f[1]||f[2])+'(), kterou simulátor zatím nemá. Napiš mi její název a doplním ji.';
@@ -701,7 +701,7 @@ window.__compileDisk=async function(){
   var allTxt=files.filter(function(f){return /\.c$/i.test(f.path)}).map(function(f){return f.text}).join('\n');window.__rtmUse={fl:/floatToBytes|bytesToFloat/.test(allTxt),tx:/sendTextTerminalMessage|RX_FROM_TEXT_TERMINAL/.test(allTxt)};
   var j,useSrv=PRJ.server&&PRJ.server.ok;
   if(useSrv){var r=await fetch('api/compile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:PRJ.sel||PRJ.name,files:files})});j=await r.json();if(j.ok)j.buf=b64(j.wasm)}
-  else{j=await ccCompile(files,function(t){cst(t,'')});if(!j.ok&&/^NETFAIL/.test(j.log||'')){cst('Překladač se nepodařilo stáhnout.','bad');clog('Nepodařilo se stáhnout překladač z internetu (unpkg.com ani z této stránky). Zkontroluj připojení, případně použij start.bat.\n\n'+j.log,true);throw new Error('Nepodařilo se stáhnout překladač. Zkontroluj internet nebo použij start.bat.')}
+  else{j=await ccCompile(files,function(t){cst(t,'')});if(!j.ok&&/^NETFAIL/.test(j.log||'')){cst('Překladač se nepodařilo stáhnout.','bad');clog('Nepodařilo se stáhnout překladač z internetu (unpkg.com ani z této stránky). Zkontroluj připojení k internetu a zkus to znovu (F5).\n\n'+j.log,true);throw new Error('Nepodařilo se stáhnout překladač. Zkontroluj internet a zkus to znovu.')}
    if(j.ok)j.buf=j.wasm}
   var lg=j.log||(j.ok?'Bez hlášení.':'');if(!j.ok&&/platformMIS32mk\.h/.test(lg))lg='V projektu chybí soubor platformMIS32mk.h. Vyber složku, kde je celý projekt (včetně složky source).\n\n'+lg;lg=hintLog(lg,files,j.ok);clog(lg,!j.ok);
   if(!j.ok){cst('Překlad selhal, chyby jsou ve výstupu překladače.','bad');throw new Error('Překlad selhal (viz Výstup překladače)')}
