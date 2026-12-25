@@ -52,10 +52,16 @@ pre.bad{color:#ffb3ab}
 #rtmcells:empty::before{content:"Table Terminal: buňky se objeví, když program volá sendTableTerminalMessageUSB.";color:var(--mu);font:13px Inter,sans-serif}
 .cvwrap{position:relative;flex:1;min-height:150px}
 .cvwrap canvas{position:absolute;inset:0;width:100%;height:100%;background:#0b0e11;border-radius:8px}
+.ctrl{--lc:104px}
 .pot{display:grid;gap:8px}
-.pothead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pothead{display:grid;grid-template-columns:var(--lc) minmax(0,1fr);align-items:center;gap:10px}
+.potval{display:flex;align-items:center;gap:10px;min-width:0}
+.potval .sub{width:92px;white-space:nowrap}
+.potval .chips{flex:1 1 0}
+#encrow{display:grid;grid-template-columns:calc(var(--lc) + 2px) repeat(5,minmax(0,1fr));gap:8px;align-items:center}
+#encrow .b{padding:4px 4px;white-space:nowrap}
 .potnum{width:104px;font-size:1.25rem;font-weight:700;color:#ffd44e;text-align:center;border-color:#7a8da0}
-.potrow{display:flex;align-items:center;gap:10px}
+.potrow{display:flex;align-items:center;gap:10px;margin-left:calc(var(--lc) + 10px)}
 #potsl{-webkit-appearance:none;appearance:none;flex:1;min-width:120px;height:12px;border-radius:7px;background:linear-gradient(90deg,#2a3541 0%,#8a3a3a 50%,#e0483f 100%);outline:none;border:1px solid #5b6b7a}
 #potsl::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#c63a3a;border:3px solid #fff;cursor:pointer;box-shadow:0 1px 4px #000a}
 #potsl::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#c63a3a;border:3px solid #fff;cursor:pointer}
@@ -103,7 +109,7 @@ details.adv{margin-top:8px;border:1px solid var(--bd,#2e3742);border-radius:8px;
  <section class="card boardcard"><div id="split" title="Táhni pro změnu šířky desky, dvojklik vrátí původní"></div><svg id="board" viewBox="0 0 1000 640"></svg>
   <div class="ctrl">
    <div class="pot">
-    <div class="pothead"><span class="lbl">R1 potenciometr</span><input id="potnum" class="potnum" type="number" min="-2048" max="2047" step="1" value="0" title="Zadej hodnotu −2048 až 2047"><span class="sub" id="potpct" style="min-width:64px">střed</span><div class="chips"><button class="b sm" data-v="-2048">min</button><button class="b sm" data-v="-1024">−1024</button><button class="b sm" data-v="0">0</button><button class="b sm" data-v="1024">+1024</button><button class="b sm" data-v="2047">max</button></div></div>
+    <div class="pothead"><span class="lbl">R1 potenciometr</span><div class="potval"><input id="potnum" class="potnum" type="number" min="-2048" max="2047" step="1" value="0" title="Zadej hodnotu −2048 až 2047"><span class="sub" id="potpct">střed</span><div class="chips"><button class="b sm" data-v="-2048">min</button><button class="b sm" data-v="-1024">−1024</button><button class="b sm" data-v="0">0</button><button class="b sm" data-v="1024">+1024</button><button class="b sm" data-v="2047">max</button></div></div></div>
     <div class="potrow"><button class="b sm" id="potm" title="O 16 méně (Shift: o 1)">◀</button><input id="potsl" type="range" min="-2048" max="2047" step="1" value="0"><button class="b sm" id="potp" title="O 16 více (Shift: o 1)">▶</button></div>
     
    </div>
