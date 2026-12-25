@@ -386,7 +386,7 @@ function rmAdvApply(){rtmAdvanced(window.__rtmUse);window.__rtmUse=null}
 function rtmAdvanced(u){u=u||{};var on=!!(u.fl||u.tx);$('radv').hidden=!on;$('rmoderow').style.display=u.fl?'':'none';$('rtxtrow').style.display=u.tx?'':'none';if(!u.fl){rtm.mode='int';$('rmode').value='int'}if(!on)$('radv').open=false}
 function rtmClearCells(){rtmAdvanced(null);rtm.cells={};rtm.warned={};rtm.maxc=0;$('rtmcells').innerHTML='';$('rtmcells').style.gridTemplateColumns=''}
 function rtmReset(){rtm.series=[[],[],[]];rtm.t0=W.us;rtm.dirty=true}
-function cstr(mem,p){var s='';while(mem[p])s+=String.fromCharCode(mem[p++]);return s}
+function cstr(mem,p){var q=p;while(mem[q])q++;try{return new TextDecoder('utf-8').decode(mem.subarray(p,q))}catch(e){var s='';while(mem[p])s+=String.fromCharCode(mem[p++]);return s}}
 function colNum(s){var n=0;for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n}
 function rtmCell(id,t){rtm.cells[id]=t;
  var host=$('rtmcells'),e=document.getElementById('cell'+id);
