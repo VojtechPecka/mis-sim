@@ -115,8 +115,9 @@ pre.bad{color:#ffb3ab}
   <div class="pane" id="prtm">
    <div id="rtmcells"></div>
    <div class="cvwrap" style="margin-top:8px"><canvas id="rtmg"></canvas></div>
-   <div class="row" style="margin-top:8px"><select id="rmode" title="Režim příkazů v RTM: celá čísla (int16, zpráva 7 bajtů) nebo desetinná (float, zpráva 13 bajtů)"><option value="int">Int</option><option value="float">Float</option></select><span class="lbl" style="min-width:0">CMD</span><input id="rc" type="number" value="1" style="width:70px"><span class="lbl" style="min-width:0">P1</span><input id="rp1" type="number" value="0" style="width:78px"><span class="lbl" style="min-width:0">P2</span><input id="rp2" type="number" value="0" style="width:78px"><button id="rsend" class="b">Poslat příkaz</button></div>
-   <div class="row" style="margin-top:6px"><span class="lbl" style="min-width:0">Text</span><input id="rtxt" type="text" maxlength="38" placeholder="textový terminál, např. ledv4on" style="flex:1;min-width:0"><button id="rtxs" class="b">Poslat text</button></div>
+   <div class="row" style="margin-top:8px"><span class="lbl" style="min-width:0">CMD</span><input id="rc" type="number" value="1" style="width:70px"><span class="lbl" style="min-width:0">P1</span><input id="rp1" type="number" value="0" style="width:78px"><span class="lbl" style="min-width:0">P2</span><input id="rp2" type="number" value="0" style="width:78px"><button id="rsend" class="b">Poslat příkaz</button></div>
+   <details class="help" id="radv" hidden style="margin-top:6px"><summary>Pokročilé: Float, textový terminál</summary><div><div class="row" id="rmoderow" style="margin-top:6px"><span class="lbl" style="min-width:0">Režim</span><select id="rmode" title="Režim příkazů v RTM: celá čísla (int16, zpráva 7 bajtů) nebo desetinná (float, zpráva 13 bajtů)"><option value="int">Int</option><option value="float">Float</option></select><span class="lbl" style="min-width:0">Int = celá čísla (úlohy z předmětu), Float = desetinná (ukázka cvičících)</span></div>
+   <div class="row" id="rtxtrow" style="margin-top:6px"><span class="lbl" style="min-width:0">Text</span><input id="rtxt" type="text" maxlength="38" placeholder="textový terminál, např. ledv4on" style="flex:1;min-width:0"><button id="rtxs" class="b">Poslat text</button></div></div></details>
    <p class="hint">Funguje u C projektů, které volají messenger (PWM, PLC, DEK, RTM). CMD zadej číslem a odešli. Kódování zpráv je v simulátoru odhad.</p></div>
   <div class="pane" id="pprog" hidden>
    <div class="tabs"><button class="tab on" id="tabjs">JavaScript</button><button class="tab" id="tabc">C projekt</button></div>
@@ -380,7 +381,10 @@ P['Servo: kmitání 0 až 80 stupňů']='var t = 0, dir = 1, h = 1000;\nfunction
 P['Tlačítko bez filtru (ukázka zákmitů)']='// S1 bez filtru: každá hrana zákmitu přepne V1. Zapni zákmity pod deskou.\nvar last = false, v1 = false, n = 0;\n\nfunction configApplication() {}\n\nfunction runApplication() {\n  var s = getButtonS1();\n  if (s && !last) { v1 = !v1; n++; log("hrana " + n + " v čase " + millis() + " ms"); }\n  last = s;\n  setLedV1(v1);\n}\n';
 */
 var rtm={mode:'int',cells:{},series:[[],[],[]],rx:[],t0:0,dirty:true,warned:{}};
-function rtmClearCells(){rtm.cells={};rtm.warned={};rtm.maxc=0;$('rtmcells').innerHTML='';$('rtmcells').style.gridTemplateColumns=''}
+/* Pokročilé ovládání RTM (Float, textový terminál) se ukáže jen, když to program opravdu používá */
+function rmAdvApply(){rtmAdvanced(window.__rtmUse);window.__rtmUse=null}
+function rtmAdvanced(u){u=u||{};var on=!!(u.fl||u.tx);$('radv').hidden=!on;$('rmoderow').style.display=u.fl?'':'none';$('rtxtrow').style.display=u.tx?'':'none';if(!u.fl){rtm.mode='int';$('rmode').value='int'}if(!on)$('radv').open=false}
+function rtmClearCells(){rtmAdvanced(null);rtm.cells={};rtm.warned={};rtm.maxc=0;$('rtmcells').innerHTML='';$('rtmcells').style.gridTemplateColumns=''}
 function rtmReset(){rtm.series=[[],[],[]];rtm.t0=W.us;rtm.dirty=true}
 function cstr(mem,p){var s='';while(mem[p])s+=String.fromCharCode(mem[p++]);return s}
 function colNum(s){var n=0;for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n}
@@ -492,7 +496,7 @@ function getBuf(){
  if(cur.kind==='ready')return fetch('wasm/'+cur.name+'.wasm').then(function(r){if(!r.ok)throw new Error('Soubor wasm/'+cur.name+'.wasm nenalezen');return r.arrayBuffer()});
  return window.__compileDisk()}
 function start(){
- if(mode==='c'){rtmClearCells();W.wasm=null;getBuf().then(startWasmBuf).then(function(hw){W.hw=hw;W.wasm=1;hw.init();runNow()}).catch(function(e){logErr(friendly(e));stop()});return}
+ if(mode==='c'){rtmClearCells();W.wasm=null;getBuf().then(startWasmBuf).then(function(hw){W.hw=hw;W.wasm=1;rmAdvApply();hw.init();runNow()}).catch(function(e){logErr(friendly(e));stop()});return}
  W.wasm=null;load();if(W.user)runNow()}
 window.__restart=function(){stop();resetWorld();$('log').textContent='';start()};
 bRun.onclick=function(){if(W.running)stop();else{resetWorld();$('log').textContent='';start()}};
@@ -663,6 +667,7 @@ window.__compileDisk=async function(){
  if(!PRJ.all.length)throw new Error('Nejdřív vyber složku projektu (tlačítko Vybrat složku).');
  PRJ.busy=true;cst('Překládám…');
  try{var files=[];for(var e of selFiles())files.push({path:e.path,text:await e.file.text()});
+  var allTxt=files.filter(function(f){return /\.c$/i.test(f.path)}).map(function(f){return f.text}).join('\n');window.__rtmUse={fl:/floatToBytes|bytesToFloat/.test(allTxt),tx:/sendTextTerminalMessage|RX_FROM_TEXT_TERMINAL/.test(allTxt)};
   var j,useSrv=PRJ.server&&PRJ.server.ok;
   if(useSrv){var r=await fetch('api/compile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:PRJ.sel||PRJ.name,files:files})});j=await r.json();if(j.ok)j.buf=b64(j.wasm)}
   else{j=await ccCompile(files,function(t){cst(t,'')});if(!j.ok&&/^NETFAIL/.test(j.log||'')){cst('Překladač se nepodařilo stáhnout.','bad');clog('Nepodařilo se stáhnout překladač z internetu (unpkg.com ani z této stránky). Zkontroluj připojení, případně použij start.bat.\n\n'+j.log,true);throw new Error('Nepodařilo se stáhnout překladač. Zkontroluj internet nebo použij start.bat.')}
