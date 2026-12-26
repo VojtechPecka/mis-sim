@@ -52,6 +52,6 @@ Hlavní způsob je adresa výše. Kdo chce simulátor bez internetu: stáhni rep
 
 ## Autor a poděkování
 - **Autor:** Vojtěch Pecka, student ČVUT FEL, předmět B1B14MIS (Mikroprocesory pro výkonové systémy).
-- Vzniklo s pomocí AI asistenta Claude (Anthropic).
+- Vzniklo s pomocí Claude (Anthropic).
 - Neoficiální studentský projekt: není součástí výuky a nevytvořila ho ani neschválila škola ani katedra. Deska K13114-DEP32 a knihovna platformMIS patří jejich autorům.
 - Překladač C v prohlížeči: [YoWASP](https://yowasp.org/) (clang/LLVM), licence ISC.
