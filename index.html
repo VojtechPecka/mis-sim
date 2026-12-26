@@ -134,10 +134,10 @@ details.adv{margin-top:8px;border:1px solid var(--bd,#2e3742);border-radius:8px;
    <div class="row" id="rtxtrow" style="margin-top:6px"><span class="lbl" style="min-width:0">Text</span><input id="rtxt" type="text" maxlength="38" placeholder="textový terminál, např. ledv4on" style="flex:1;min-width:0"><button id="rtxs" class="b">Poslat text</button></div></div></details>
    <p class="hint">Funguje u C projektů, které volají messenger (PWM, PLC, DEK, RTM). CMD zadej číslem a odešli. Kódování zpráv je v simulátoru odhad.</p></div>
   <div class="pane" id="pprog" hidden>
-   <div class="tabs"><button class="tab on" id="tabjs">JavaScript</button><button class="tab" id="tabc">C projekt</button></div>
-   <div id="pjs" class="pane" style="overflow:visible"><div class="row" style="margin-bottom:8px"><span class="lbl">Ukázka</span><select id="jssel" style="flex:1;min-width:0"></select></div>
+   <div class="tabs"><button class="tab on" id="tabc">C projekt</button><button class="tab" id="tabjs">JavaScript (ukázky)</button></div>
+   <div id="pjs" class="pane" style="overflow:visible" hidden><div class="row" style="margin-bottom:8px"><span class="lbl">Ukázka</span><select id="jssel" style="flex:1;min-width:0"></select></div>
     <textarea id="code" spellcheck="false"></textarea></div>
-   <div id="pc" class="pane" hidden>
+   <div id="pc" class="pane">
     <div class="opt"><label><input type="radio" name="csrc" id="srcdisk" checked> Moje složka z disku</label><label><input type="radio" name="csrc" id="srcready"> Hotová ukázka</label></div>
     <div id="readybox" hidden><div class="row"><span class="lbl">Projekt</span><select id="readysel" style="flex:1"></select></div>
      <p class="hint">Hotové projekty z předmětu, přeložené předem. Spustíš je tlačítkem Spustit nahoře.</p></div>
@@ -490,7 +490,7 @@ function makeHw(inst){
   hw.carry=left};
  return hw}
 /* ---------- ovládání, ukázky, spuštění ---------- */
-var mode='js',cur={kind:'disk'};
+var mode='c',cur={kind:'disk'};
 var bRun=$('run'),st0=document.createElement('style');
 function setRunBtn(on){bRun.textContent=on?'■ Zastavit':'▶ Spustit';bRun.classList.toggle('stop',on)}
 function stop(){W.running=false;setRunBtn(false)}
@@ -520,7 +520,7 @@ $('speed').onchange=function(){W.speed=+this.value};
 $('auto').onchange=function(){W.auto=this.checked};
 $('logclr').onclick=function(){$('log').textContent=''};
 /* záložky JS / C */
-function setMode(m){mode=m;$('tabjs').classList.toggle('on',m==='js');$('tabc').classList.toggle('on',m==='c');$('pjs').hidden=m!=='js';$('pc').hidden=m!=='c';stop();resetWorld();try{localStorage.setItem('mis-sim-mode',m)}catch(e){}}
+function setMode(m){mode=m;$('tabjs').classList.toggle('on',m==='js');$('tabc').classList.toggle('on',m==='c');$('pjs').hidden=m!=='js';$('pc').hidden=m!=='c';stop();resetWorld();try{localStorage.setItem('mis-sim-mode2',m)}catch(e){}}
 $('tabjs').onclick=function(){setMode('js')};$('tabc').onclick=function(){setMode('c')};
 /* JS ukázky */
 var jssel=$('jssel');Object.keys(P).forEach(function(k){var o=document.createElement('option');o.textContent=k;jssel.appendChild(o)});
@@ -555,7 +555,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.chips [data-v]'),functi
  b.addEventListener('pointerdown',function(e){e.preventDefault();f();if(rep){to=setTimeout(function(){iv=setInterval(f,90)},350)}});['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,stp)});r.appendChild(b)}
  btn('⟲ −1 krok',function(){encDetent(-1)},1);btn('⟳ +1 krok',function(){encDetent(1)},1);btn('⟲ ×10',function(){for(var i=0;i<10;i++)encDetent(-1)});btn('⟳ ×10',function(){for(var i=0;i<10;i++)encDetent(1)});
  var sw=document.createElement('button');sw.textContent='S9 (stisk)';sw.className='b blue';sw.addEventListener('pointerdown',function(e){e.preventDefault();W.sw=true});['pointerup','pointerleave','pointercancel'].forEach(function(n){sw.addEventListener(n,function(){W.sw=false})});r.appendChild(sw)})();
-try{var sm=localStorage.getItem('mis-sim-mode');if(sm==='c')setMode('c')}catch(e){}
+try{var sm=localStorage.getItem('mis-sim-mode2');if(sm==='js')setMode('js')}catch(e){}
 requestAnimationFrame(frame);
 if(location.protocol==='file:')$('filewarn').hidden=false;
 /* pravý panel: záložky Servo / RTM / Program / Konzole */
