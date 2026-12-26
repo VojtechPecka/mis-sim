@@ -663,7 +663,7 @@ function afterPick(){PRJ.sig=sigOf();if(!PRJ.all.length){cst('Ve složce jsem ne
  cst('Připraveno. Stiskni Přeložit a spustit.','')}
 var MPATH=/Win/i.test(navigator.platform||navigator.userAgent||'')?'%USERPROFILE%\\MPLABXProjects':'~/MPLABXProjects';
 function copyPath(){try{return navigator.clipboard.writeText(MPATH).then(function(){return true},function(){return false})}catch(e){return Promise.resolve(false)}}
-function pathHint(ok){$('pathhint').innerHTML='Projekty z MPLAB X bývají ve složce <b>'+(/Win/i.test(navigator.platform||'')?'C:\\Users\\<tvé jméno>\\MPLABXProjects':'~/MPLABXProjects')+'</b>.'+' Po kliknutí na <b>Vybrat složku</b> se cesta <b>'+MPATH+'</b> zkopíruje: v okně výběru klikni do adresního řádku nahoře, stiskni <b>Ctrl+V</b> a <b>Enter</b>, pak dej Vybrat složku.'}
+function pathHint(ok){$('pathhint').innerHTML='Projekty z MPLAB X bývají ve složce <b>'+(/Win/i.test(navigator.platform||'')?'C:\\Users\\&lt;tvé jméno&gt;\\MPLABXProjects':'~/MPLABXProjects')+'</b>.'+' Po kliknutí na <b>Vybrat složku</b> se cesta <b>'+MPATH+'</b> zkopíruje: v okně výběru klikni do adresního řádku nahoře, stiskni <b>Ctrl+V</b> a <b>Enter</b>, pak dej Vybrat složku.'}
 pathHint(false);
 $('cpath').onclick=async function(){var ok=await copyPath();$('cpath').textContent=ok?'Zkopírováno ✓':'Nepovedlo se, napiš ručně';setTimeout(function(){$('cpath').textContent='Zkopírovat cestu'},2500)};
 async function pickDir(){

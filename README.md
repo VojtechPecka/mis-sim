@@ -12,7 +12,7 @@ Stránka, která se tváří jako deska s PIC32MK. Spustí tvůj C projekt z MPL
 **Nikdy neotvírej `index.html` dvojklikem ze souboru.** Vyskočí „Failed to fetch“. Používej adresu výše.
 
 ## Jak spustit svůj projekt
-1. Vpravo nahoře klikni na **Ovládání** a vyber složku s projekty (obvykle `C:\Users\<ty>\MPLABXProjects`).
+1. Vpravo v záložce **Program → C projekt** klikni na **Vybrat složku** a vyber složku s projekty (obvykle `C:\Users\TvéJméno\MPLABXProjects`, kde TvéJméno je jméno tvého účtu ve Windows).
 2. Vyber svůj projekt `.X`. Simulátor ho sám přeloží.
 3. Klikni na **Spustit**.
 4. Když v kódu něco změníš a uložíš, přeloží se znovu sám.
