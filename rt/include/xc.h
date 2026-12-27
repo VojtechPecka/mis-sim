@@ -44,4 +44,9 @@ extern uint32_t sim_cp0_count;
 #define __builtin_set_isr_state(x) ((void)(x))
 #define __builtin_enable_interrupts() ((void)0)
 #define __builtin_disable_interrupts() ((void)0)
+#if defined(__has_include)
+#if __has_include("sim_auto.h")
+#include "sim_auto.h"
+#endif
+#endif
 #endif
