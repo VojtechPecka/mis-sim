@@ -9,11 +9,8 @@
 IMP("hw_in") int hw_in(int id);
 IMP("hw_out") void hw_out(int id, int v);
 IMP("hw_msg") int hw_msg(int kind, const void *a, const void *b);
-/* registry */
-volatile sim_t2con_t T2CONbits; volatile uint32_t TMR2, PR2;
-volatile sim_occon_t OC16CONbits; volatile uint32_t OC16R, OC16RS;
-volatile sim_ifs6_t IFS6bits; volatile sim_iec6_t IEC6bits; volatile uint32_t IEC6CLR, IEC6SET, IEC6INV, IFS6CLR, IFS6SET, IFS6INV;
-volatile sim_ipc54_t IPC54bits;
+/* registry čipu jsou v sfr_defs.c (generováno z hlavičky XC32) */
+uint32_t sim_cp0_count;
 /* vstupy */
 #define IN(name,id) bool name(void){return hw_in(id)!=0;}
 IN(getButtonS1,1) IN(getButtonS2,2) IN(getButtonS3,3) IN(getButtonS4,4) IN(getButtonS5,5) IN(getButtonS6,6) IN(getButtonS7,7) IN(getButtonS8,8)

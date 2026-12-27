@@ -55,3 +55,7 @@ Hlavní způsob je adresa výše. Kdo chce simulátor bez internetu: stáhni rep
 - Vzniklo s pomocí Claude (Anthropic).
 - Neoficiální studentský projekt: není součástí výuky a nevytvořila ho ani neschválila škola ani katedra. Deska K13114-DEP32 a knihovna platformMIS patří jejich autorům.
 - Překladač C v prohlížeči: [YoWASP](https://yowasp.org/) (clang/LLVM), licence ISC.
+
+## Poznámka k hlavičce čipu
+
+Složka `rt/include/proc/` obsahuje zkrácenou hlavičku `p32mk1024mcf100.h` vygenerovanou z hlavičky čipu PIC32MK1024MCF100 (Microchip, balíček PIC32MK-MC_DFP). Copyright Microchip Technology Inc. zůstává v souboru. Díky ní mají všechny registry čipu stejná jména, bity a masky jako v MPLAB X. Simuluje se jen časovač 2, OC16 a deska MIS, ostatní registry jsou obyčejná paměť.
