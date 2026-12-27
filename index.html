@@ -47,7 +47,8 @@ textarea{width:100%;flex:1;min-height:170px;background:#0d1115;color:#d6e2ee;bor
 pre{margin:0;overflow:auto;background:#0d1115;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#9fd3b8}
 pre.bad{color:#ffb3ab}
 #log{flex:1;min-height:120px}#log:empty::before{content:"Zde se objeví výpisy z log(...) a hlášení chyb.";color:var(--mu)}
-#clog{height:110px;margin-top:8px;flex:none}#clog:empty::before{content:"Zde se objeví výstup překladače.";color:var(--mu)}
+#pc{overflow:auto}#diskbox{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+#clog{flex:1 1 90px;min-height:64px;height:auto;margin-top:8px;overflow:auto}#clog:empty::before{content:"Zde se objeví výstup překladače.";color:var(--mu)}
 .cstat{font-size:.84rem;margin-top:8px;color:var(--mu)}.cstat.ok{color:var(--ac)}.cstat.warn{color:var(--warn)}.cstat.bad{color:var(--err)}
 .opt{display:flex;gap:16px;margin-bottom:8px;flex-wrap:wrap}.opt label{cursor:pointer}
 .si{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:8px;font-size:.92rem}.si div{white-space:nowrap}.si span{color:var(--mu);font-size:.78rem;margin-left:6px}
@@ -150,8 +151,8 @@ details.adv{margin-top:8px;border:1px solid var(--bd,#2e3742);border-radius:8px;
      <div class="row" style="margin-top:8px"><span id="dirname" class="sub">Složka není vybraná</span><span id="pcount" class="sub"></span></div>
      <div class="row" style="margin-top:6px"><select id="psel" hidden style="flex:1;min-width:0"></select></div>
      <div class="row" style="margin-top:8px"><button id="compile" class="b pri" disabled>Přeložit a spustit</button><label class="sub"><input type="checkbox" id="autocomp" checked> při uložení souboru přeložit znovu</label></div>
-     <p class="hint" id="fsahint">Vyber složku projektu (končí na .X) nebo celou složku MPLABXProjects. Složka se jen čte. Po uložení v MPLAB X se projekt sám přeloží a znovu spustí.</p>
      <div id="cstat" class="cstat"></div><pre id="clog"></pre>
+     <p class="hint" id="fsahint">Vyber složku projektu (končí na .X) nebo celou složku MPLABXProjects. Složka se jen čte. Po uložení v MPLAB X se projekt sám přeloží a znovu spustí.</p>
     </div>
    </div></div>
   <div class="pane" id="pcons" hidden><div class="row" style="justify-content:flex-end;margin-bottom:6px"><button id="logclr" class="b sm">Vymazat</button></div><pre id="log"></pre></div>
@@ -593,7 +594,7 @@ addEventListener('resize',reclamp);
 try{var ro=new ResizeObserver(function(){rtm.dirty=true});ro.observe($('rtmg'));ro.observe($('scope'))}catch(e){}
 
 (function(){var vs=$('vsplit'),app=document.querySelector('.app'),sc=document.querySelector('.scopecard');if(!vs)return;
-function maxH(){return Math.max(250,app.clientHeight-12-240)}
+function maxH(){return Math.max(250,app.clientHeight-12-410)}
 function setH(h){if(h==null){app.style.removeProperty('--sh');return}app.style.setProperty('--sh',Math.max(250,Math.min(maxH(),Math.round(h)))+'px')}
 try{var s=parseInt(localStorage.getItem('mis-sim-sh'),10);if(s>0)setH(s)}catch(e){}
 vs.onpointerdown=function(e){e.preventDefault();vs.setPointerCapture(e.pointerId);vs.classList.add('on')};
