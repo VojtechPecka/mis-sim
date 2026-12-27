@@ -720,13 +720,15 @@ window.__compileDisk=async function(){
    (cfg.text.match(/<item\s[^>]*>/g)||[]).forEach(function(m){var a=/path="([^"]+)"/.exec(m);if(a&&/\bex="true"/.test(m))ex[a[1].replace(/\\/g,'/').toLowerCase()]=1});
    var cs=files.filter(function(f){return /\.c$/i.test(f.path)}),keepc=cs.filter(function(f){var k=f.path.toLowerCase();return lst[k]&&!ex[k]});
    if(keepc.length){cs.forEach(function(f){if(keepc.indexOf(f)<0)skipped.push(f.path)});files=files.filter(function(f){return !/\.c$/i.test(f.path)||keepc.indexOf(f)>=0})}}
+  if(!skipped.length){var junk=/(^|\/)(old|_old|test|tests|archiv|archive|backup|bak|zaloha|doc|docs|examples|example|priklady|unused)\//i,cs2=files.filter(function(f){return /\.c$/i.test(f.path)}),ok2=cs2.filter(function(f){return !junk.test(f.path)});
+   if(ok2.length&&ok2.length<cs2.length){cs2.forEach(function(f){if(ok2.indexOf(f)<0)skipped.push(f.path)});files=files.filter(function(f){return !/\.c$/i.test(f.path)||ok2.indexOf(f)>=0})}}
   files=files.filter(function(f){return !/\.xml$/i.test(f.path)});
   var allTxt=files.filter(function(f){return /\.c$/i.test(f.path)}).map(function(f){return f.text}).join('\n');window.__rtmUse={fl:/floatToBytes|bytesToFloat/.test(allTxt),tx:/sendTextTerminalMessage|RX_FROM_TEXT_TERMINAL/.test(allTxt)};
   var j,useSrv=PRJ.server&&PRJ.server.ok;
   if(useSrv){var r=await fetch('api/compile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:PRJ.sel||PRJ.name,files:files})});j=await r.json();if(j.ok)j.buf=b64(j.wasm)}
   else{j=await ccCompile(files,function(t){cst(t,'')});if(!j.ok&&/^NETFAIL/.test(j.log||'')){cst('Překladač se nepodařilo stáhnout.','bad');clog('Nepodařilo se stáhnout překladač z internetu (unpkg.com ani z této stránky). Zkontroluj připojení k internetu a zkus to znovu (F5).\n\n'+j.log,true);throw new Error('Nepodařilo se stáhnout překladač. Zkontroluj internet a zkus to znovu.')}
    if(j.ok)j.buf=j.wasm}
-  var lg=j.log||(j.ok?'Bez hlášení.':'');if(!j.ok&&/platformMIS32mk\.h/.test(lg))lg='V projektu chybí soubor platformMIS32mk.h. Vyber složku, kde je celý projekt (včetně složky source).\n\n'+lg;lg=hintLog(lg,files,j.ok);if(skipped.length)lg='Přeskočeno, soubory nejsou v projektu MPLAB X (nbproject/configurations.xml): '+skipped.join(', ')+'\n\n'+lg;clog(lg,!j.ok);
+  var lg=j.log||(j.ok?'Bez hlášení.':'');if(!j.ok&&/platformMIS32mk\.h/.test(lg))lg='V projektu chybí soubor platformMIS32mk.h. Vyber složku, kde je celý projekt (včetně složky source).\n\n'+lg;lg=hintLog(lg,files,j.ok);if(skipped.length)lg='Přeskočeno, soubory nejsou součástí projektu (nbproject/configurations.xml, nebo složky old/test/archiv): '+skipped.join(', ')+'\n\n'+lg;clog(lg,!j.ok);
   if(!j.ok){cst('Překlad selhal, chyby jsou ve výstupu překladače.','bad');throw new Error('Překlad selhal (viz Výstup překladače)')}
   cst('Přeloženo ('+Math.round(j.buf.byteLength/1024)+' kB, '+(useSrv?'místní překladač':'v prohlížeči')+'). '+new Date().toLocaleTimeString(),'ok');return j.buf}
  finally{PRJ.busy=false}};
