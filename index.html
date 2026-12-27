@@ -438,7 +438,7 @@ function makeHw(inst){
  var ex=inst.exports,mem8=new Uint8Array(ex.memory.buffer),m32=new Uint32Array(ex.memory.buffer);
  function A(n){return ex[n].value>>2}
  function refresh(){if(m32.buffer!==ex.memory.buffer)m32=new Uint32Array(ex.memory.buffer)}
- var iT2=A('T2CONbits'),iTMR=A('TMR2'),iPR=A('PR2'),iOC=A('OC16CONbits'),iR=A('OC16R'),iIFS=A('IFS6bits'),iIEC=A('IEC6bits'),iCLR=A('IEC6CLR'),iSET=A('IEC6SET');
+ var iT2=A('T2CONbits'),iTMR=A('TMR2'),iPR=A('PR2'),iOC=A('OC16CONbits'),iR=A('OC16R'),iIFS=A('IFS6bits'),iIEC=A('IEC6bits'),iCLR=A('IEC6CLR'),iSET=A('IEC6SET'),iFC=A('IFS6CLR'),iFS=A('IFS6SET');
  var isr=ex.isr__OUTPUT_COMPARE_16_VECTOR;
  var hw={pin:0,carry:0,lastMode:0,edgeT:null,pulses:[],inst:inst,ex:ex};
  function ledSet(n,v){W.led[n]=v?1:0}
@@ -467,6 +467,8 @@ function makeHw(inst){
   refresh();
   if(m32[iCLR]){m32[iIEC]&=~m32[iCLR];m32[iCLR]=0}
   if(m32[iSET]){m32[iIEC]|=m32[iSET];m32[iSET]=0}
+  if(m32[iFC]){m32[iIFS]&=~m32[iFC];m32[iFC]=0}
+  if(m32[iFS]){m32[iIFS]|=m32[iFS];m32[iFS]=0}
   hw.irq()};
  hw.irq=function(){var g=0;while((m32[iIFS]&0x10000)&&(m32[iIEC]&0x10000)&&isr&&g++<4){isr();refresh()}};
  function setPin(v,tUs){if(v===hw.pin)return;if(v&&!hw.pin){hw.edgeT=tUs}else if(!v&&hw.pin&&hw.edgeT!=null){var wd=tUs-hw.edgeT;if(wd>100&&wd<3000){W.pwm.high=wd;W.pwm.per=20000;W.pwm.run=true}}hw.pin=v}
