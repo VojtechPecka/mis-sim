@@ -18,9 +18,10 @@ extern volatile sim_ifs6_t IFS6bits;
 #define IFS6 IFS6bits.w
 extern volatile sim_iec6_t IEC6bits;
 #define IEC6 IEC6bits.w
-extern volatile uint32_t IEC6CLR, IEC6SET;
+extern volatile uint32_t IEC6CLR, IEC6SET, IEC6INV, IFS6CLR, IFS6SET, IFS6INV;
 extern volatile sim_ipc54_t IPC54bits;
 #define _IEC6_OC16IE_MASK 0x10000u
+#define _IFS6_OC16IF_MASK 0x10000u
 #define _OUTPUT_COMPARE_16_VECTOR 1
 #define IPL1SOFT 1
 #define IPL2SOFT 2
