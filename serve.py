@@ -41,7 +41,9 @@ def compile_project(req):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             text = str(f.get("text", ""))
             with open(dst, "w", encoding="utf-8", newline="") as fh: fh.write(text)
-            incs.add(os.path.dirname(dst))
+            d = os.path.dirname(dst)
+            while len(d) >= len(tmp):
+                incs.add(d); d = os.path.dirname(d)
             if rel.lower().endswith(".c") and os.path.basename(rel) not in SKIP_MAIN and not re.search(r"\bint\s+main\s*\(", text):
                 srcs.append(dst)
         if not srcs:
